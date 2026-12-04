@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOMMA Co — An Italian House of Fashion, Fragrance & Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080807;
+    --bg-2:#101010;
+    --panel:#14130f;
+    --ink:#F4ECDB;
+    --muted:#9a9384;
+    --line:rgba(201,162,91,.22);
+    --gold:#C9A24B;
+    --gold-hi:#EBD7A2;
+    --it-green:#1f8a4c;
+    --it-red:#c0392b;
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --sans:"Jost",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);font-family:var(--sans);
+    font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .gold{color:var(--gold)}
+  .goldgrad{background:linear-gradient(90deg,#B07E34,var(--gold-hi) 45%,#B07E34);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+  .eyebrow{font-family:var(--sans);font-weight:500;letter-spacing:.42em;text-transform:uppercase;font-size:11px;color:var(--gold)}
+  .it-stripe{height:3px;width:64px;background:linear-gradient(90deg,var(--it-green) 0 33%,#f3efe6 33% 66%,var(--it-red) 66% 100%);border-radius:2px}
+
+  /* top bar */
+  .topbar{background:#000;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:center;gap:16px;height:38px;text-align:center}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:50;transition:background .4s ease,border-color .4s ease,backdrop-filter .4s}
+  header.scrolled{background:rgba(8,8,7,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{height:46px;width:auto;display:block}
+  .navlinks{display:flex;gap:38px;list-style:none}
+  .navlinks a{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);opacity:.85;transition:color .25s,opacity .25s}
+  .navlinks a:hover{color:var(--gold);opacity:1}
+  .navtools{display:flex;align-items:center;gap:22px}
+  .navtools .ic{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:color .25s}
+  .navtools .ic:hover{color:var(--gold)}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+  .burger span{width:24px;height:1.5px;background:var(--ink);display:block;transition:.3s}
+
+  /* hero */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 24px 90px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:
+     radial-gradient(60% 50% at 50% 38%,rgba(201,162,91,.16),transparent 70%),
+     radial-gradient(120% 90% at 50% 120%,rgba(0,0,0,.6),transparent 60%);
+     z-index:0}
+  .hero .filigree{position:absolute;inset:0;opacity:.14;background-image:
+     repeating-linear-gradient(90deg,transparent 0 46px,rgba(201,162,91,.5) 46px 47px);
+     -webkit-mask-image:radial-gradient(circle at 50% 42%,black,transparent 62%);
+     mask-image:radial-gradient(circle at 50% 42%,black,transparent 62%);z-index:0}
+  .hero-inner{position:relative;z-index:2;max-width:860px}
+  .hero-logo{height:200px;width:auto;margin:0 auto 18px;display:block;filter:drop-shadow(0 20px 50px rgba(0,0,0,.6))}
+  .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,6.2vw,74px);line-height:1.04;letter-spacing:.5px;margin:6px 0 10px}
+  .hero h1 em{font-style:italic}
+  .hero p.lede{font-size:clamp(15px,1.7vw,18px);color:var(--muted);max-width:560px;margin:0 auto 34px;font-weight:300;letter-spacing:.02em}
+  .hero .it-stripe{margin:0 auto 26px}
+  .cta-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .btn{font-family:var(--sans);font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;padding:16px 30px;border-radius:2px;transition:.3s;cursor:pointer;display:inline-block;border:1px solid var(--gold)}
+  .btn.solid{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:#140f05;font-weight:500;border-color:transparent}
+  .btn.solid:hover{filter:brightness(1.08);transform:translateY(-2px)}
+  .btn.ghost{color:var(--gold);background:transparent}
+  .btn.ghost:hover{background:rgba(201,162,91,.1);transform:translateY(-2px)}
+  .scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--muted)}
+
+  /* marquee */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0b0b0a;overflow:hidden;white-space:nowrap}
+  .marquee .track{display:inline-block;padding:16px 0;animation:scrollx 26s linear infinite}
+  .marquee span{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--muted);margin:0 34px}
+  .marquee span b{color:var(--gold);font-style:normal;font-family:var(--sans);font-weight:400;letter-spacing:.2em;font-size:12px;text-transform:uppercase}
+  @keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* section shell */
+  section{position:relative}
+  .sec{padding:clamp(70px,10vw,120px) 0}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 54px}
+  .sec-head .it-stripe{margin:18px auto 0}
+  .sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.4vw,50px);line-height:1.08;margin:14px 0 10px}
+  .sec-head p{color:var(--muted);font-size:16px}
+
+  /* collections */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,#121109,#0b0b09);border-radius:4px;overflow:hidden;min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;padding:30px;transition:transform .4s ease,border-color .4s ease,box-shadow .4s ease}
+  .card::before{content:"";position:absolute;inset:0;opacity:.9;z-index:0;transition:opacity .4s}
+  .card .art{position:absolute;inset:0;z-index:0;opacity:.5;transition:opacity .5s,transform .8s ease}
+  .card:hover{transform:translateY(-6px);border-color:rgba(201,162,91,.6);box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+  .card:hover .art{opacity:.7;transform:scale(1.06)}
+  .card .inner{position:relative;z-index:2}
+  .card .cat{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  .card h3{font-family:var(--serif);font-weight:600;font-size:30px;margin:8px 0 4px;letter-spacing:.4px}
+  .card .by{color:var(--muted);font-size:13px;letter-spacing:.04em;font-style:italic;font-family:var(--serif)}
+  .card .go{margin-top:18px;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);opacity:.85;display:inline-flex;gap:8px;align-items:center}
+  .card:hover .go{color:var(--gold)}
+  .card.big{grid-column:span 2}
+  /* artful backgrounds per line */
+  .a-perfume{background:radial-gradient(90% 90% at 30% 20%,rgba(201,162,91,.35),transparent 55%),linear-gradient(135deg,#1a140a,#060606)}
+  .a-nails{background:radial-gradient(80% 80% at 70% 30%,rgba(192,57,43,.3),transparent 60%),linear-gradient(135deg,#1a0c0c,#070707)}
+  .a-clown{background:radial-gradient(80% 80% at 30% 70%,rgba(31,138,76,.28),transparent 60%),radial-gradient(70% 70% at 80% 20%,rgba(192,57,43,.22),transparent 60%),linear-gradient(135deg,#0d1410,#070707)}
+  .a-mafia{background:linear-gradient(135deg,#1b1b1b,#000),repeating-linear-gradient(45deg,rgba(201,162,91,.05) 0 12px,transparent 12px 24px)}
+  .a-angels{background:radial-gradient(90% 90% at 50% 0%,rgba(235,215,162,.3),transparent 55%),linear-gradient(135deg,#15130d,#070707)}
+
+  /* heritage */
+  .heritage{background:
+     linear-gradient(180deg,#0b0b09,#060606);
+     border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .her-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+  .her-grid h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,4vw,46px);line-height:1.1;margin:16px 0 18px}
+  .her-grid p{color:var(--muted);margin-bottom:16px;font-size:16px}
+  .her-logo{display:flex;align-items:center;justify-content:center}
+  .her-logo img{width:min(340px,80%);filter:drop-shadow(0 30px 60px rgba(0,0,0,.7))}
+  .stats{display:flex;gap:40px;margin-top:28px;flex-wrap:wrap}
+  .stat b{font-family:var(--serif);font-size:42px;color:var(--gold);display:block;line-height:1}
+  .stat span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+
+  /* newsletter */
+  .join{text-align:center}
+  .join h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.6vw,52px);margin:14px 0 10px}
+  .join p{color:var(--muted);margin-bottom:28px}
+  .form{display:flex;gap:10px;max-width:480px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+  .form input{flex:1;min-width:220px;background:#0d0d0b;border:1px solid var(--line);color:var(--ink);padding:16px 18px;font-family:var(--sans);font-size:14px;border-radius:2px;letter-spacing:.03em}
+  .form input:focus{outline:none;border-color:var(--gold)}
+
+  /* footer */
+  footer{background:#000;border-top:1px solid var(--line);padding:60px 0 34px}
+  .foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+  .foot-brand img{height:70px;margin-bottom:14px}
+  .foot-brand p{color:var(--muted);font-size:13px;max-width:280px}
+  .foot-col h4{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+  .foot-col a{display:block;color:var(--muted);font-size:14px;margin-bottom:10px;transition:color .25s}
+  .foot-col a:hover{color:var(--ink)}
+  .foot-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;letter-spacing:.06em}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* responsive */
+  @media(max-width:900px){
+    .grid{grid-template-columns:1fr 1fr}
+    .card.big{grid-column:span 2}
+    .her-grid{grid-template-columns:1fr;gap:34px}
+    .her-logo{order:-1}
+  }
+  @media(max-width:680px){
+    .navlinks,.navtools .ic{display:none}
+    .burger{display:flex}
+    .navlinks.open{display:flex;position:absolute;top:78px;left:0;right:0;flex-direction:column;gap:0;background:rgba(8,8,7,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:8px 0}
+    .navlinks.open li{text-align:center;padding:14px}
+    .navlinks.open a{font-size:13px}
+    .grid{grid-template-columns:1fr}
+    .card.big{grid-column:span 1}
+    .hero-logo{height:150px}
+    .topbar .wrap{gap:10px;font-size:10px;letter-spacing:.18em}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span class="it-stripe" style="width:40px"></span>
+  <span>Crafted in the Italian Tradition</span>
+  <span class="it-stripe" style="width:40px"></span>
+</div></div>
+
+<header id="hdr">
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top"><img src="logo.jpg" alt="Somma Co"></a>
+      <ul class="navlinks" id="nav">
+        <li><a href="#house">The House</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#heritage">Heritage</a></li>
+        <li><a href="#join">Contact</a></li>
+      </ul>
+      <div class="navtools">
+        <span class="ic">Search</span>
+        <span class="ic">Bag (0)</span>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="filigree"></div>
+  <div class="hero-inner reveal">
+    <img class="hero-logo" src="logo.jpg" alt="Somma Co">
+    <div class="it-stripe"></div>
+    <h1>An Italian House of<br><em class="goldgrad">Fashion, Fragrance & Art</em></h1>
+    <p class="lede">A family atelier of distinct collections — perfume, couture, and craft — each born from a singular vision, united under one name.</p>
+    <div class="cta-row">
+      <a href="#collections" class="btn solid">Explore the Collections</a>
+      <a href="#house" class="btn ghost">Our Story</a>
+    </div>
+  </div>
+  <div class="scrollcue">Scroll</div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="track">
+    <span>Dirty Diamond <b>Fragrance</b></span>
+    <span>Gabrielle <b>Nail Couture</b></span>
+    <span>Thomas <b>Atelier</b></span>
+    <span>Somma Nero <b>Heritage</b></span>
+    <span>Gabriel <b>Celestial</b></span>
+    <span>Dirty Diamond <b>Fragrance</b></span>
+    <span>Gabrielle <b>Nail Couture</b></span>
+    <span>Thomas <b>Atelier</b></span>
+    <span>Somma Nero <b>Heritage</b></span>
+    <span>Gabriel <b>Celestial</b></span>
+  </div>
+</div>
+
+<!-- HOUSE -->
+<section class="sec" id="house">
+  <div class="wrap sec-head reveal">
+    <span class="eyebrow">The House of Somma</span>
+    <h2>One family. Five worlds.<br>A single standard of beauty.</h2>
+    <p>Somma Co is an independent Italian-American house where each collection is led by a member of the family — their own aesthetic, their own craft — presented with the elegance the name demands.</p>
+    <div class="it-stripe"></div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="sec" id="collections" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The Collections</span>
+      <h2>Discover the Lines</h2>
+      <p>Five curated worlds under one roof — explore each signature.</p>
+    </div>
+    <div class="grid">
+
+      <a class="card reveal" href="#join">
+        <div class="art a-perfume"></div>
+        <div class="inner">
+          <span class="cat">Fragrance</span>
+          <h3>Dirty Diamond</h3>
+          <span class="by">Curated by Megan Somma</span>
+          <span class="go">Discover →</span>
+        </div>
+      </a>
+
+      <a class="card reveal" href="#join">
+        <div class="art a-nails"></div>
+        <div class="inner">
+          <span class="cat">Nail Couture · Women</span>
+          <h3>Gabrielle</h3>
+          <span class="by">Curated by Gabrielle Somma</span>
+          <span class="go">Discover →</span>
+        </div>
+      </a>
+
+      <a class="card reveal" href="#join">
+        <div class="art a-clown"></div>
+        <div class="inner">
+          <span class="cat">Streetwear</span>
+          <h3>Thomas Atelier</h3>
+          <span class="by">Curated by Thomas Somma</span>
+          <span class="go">Discover →</span>
+        </div>
+      </a>
+
+      <a class="card big reveal" href="#join">
+        <div class="art a-mafia"></div>
+        <div class="inner">
+          <span class="cat">Men's &amp; Women's · Heritage</span>
+          <h3>Somma Nero</h3>
+          <span class="by">A historical American tribute — curated by Thomas Somma</span>
+          <span class="go">Discover →</span>
+        </div>
+      </a>
+
+      <a class="card reveal" href="#join">
+        <div class="art a-angels"></div>
+        <div class="inner">
+          <span class="cat">Celestial</span>
+          <h3>Gabriel</h3>
+          <span class="by">Angelic line — curated by Gabriel Somma</span>
+          <span class="go">Discover →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- HERITAGE -->
+<section class="sec heritage" id="heritage">
+  <div class="wrap">
+    <div class="her-grid">
+      <div class="reveal">
+        <span class="eyebrow">Heritage</span>
+        <h2>Rooted in Italy,<br>made for the world.</h2>
+        <p>The tricolore at the heart of our mark is a promise — to the artistry, the detail, and the pride that define Italian craftsmanship.</p>
+        <p>Every Somma collection carries that promise forward, blending old-world elegance with a bold, modern spirit.</p>
+        <div class="stats">
+          <div class="stat"><b>5</b><span>Signature Lines</span></div>
+          <div class="stat"><b>1</b><span>Family House</span></div>
+          <div class="stat"><b>∞</b><span>Attention to Detail</span></div>
+        </div>
+      </div>
+      <div class="her-logo reveal"><img src="logo.jpg" alt="Somma Co"></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="sec join" id="join">
+  <div class="wrap reveal">
+    <span class="eyebrow">Enter the House</span>
+    <h2>Be the first to know</h2>
+    <p>Private previews, launch dates, and invitations — straight to your inbox.</p>
+    <form class="form" onsubmit="this.querySelector('input').value='';this.querySelector('.btn').textContent='Welcome ✓';return false;">
+      <input type="email" placeholder="Your email address" required>
+      <button class="btn solid" type="submit">Join</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="logo.jpg" alt="Somma Co">
+        <p>An Italian house of fashion, fragrance, and art. Designed with pride, worn with distinction.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Collections</h4>
+        <a href="#collections">Dirty Diamond</a>
+        <a href="#collections">Gabrielle</a>
+        <a href="#collections">Thomas Atelier</a>
+        <a href="#collections">Somma Nero</a>
+        <a href="#collections">Gabriel</a>
+      </div>
+      <div class="foot-col">
+        <h4>House</h4>
+        <a href="#house">The House</a>
+        <a href="#heritage">Heritage</a>
+        <a href="#join">Contact</a>
+        <a href="#join">Newsletter</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> SOMMA Co — All rights reserved.</span>
+      <span class="it-stripe"></span>
+      <span>Made in the Italian Tradition</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var hdr=document.getElementById('hdr');
+  addEventListener('scroll',function(){hdr.classList.toggle('scrolled',scrollY>24)});
+  var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+  burger.addEventListener('click',function(){nav.classList.toggle('open')});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A')nav.classList.remove('open')});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
