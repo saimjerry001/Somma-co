@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /account.html
+Disallow: /thank-you.html
+Disallow: /old-fashion-demo/
+
+Sitemap: https://www.thesommaco.com/sitemap.xml
