@@ -88,6 +88,11 @@ export async function logOut() {
 }
 
 async function saveProfile(user, data) {
+  try { await writeProfile(user, data); }
+  catch (e) { console.warn("Profile not saved:", e && (e.code || e.message)); }
+}
+
+async function writeProfile(user, data) {
   const f = await firebase();
   const ref = f.S.doc(f.db, "users", user.uid);
   const snap = await f.S.getDoc(ref);
@@ -117,7 +122,8 @@ export async function currentUser() {
 export async function choosePlan(user, plan) {
   const f = await firebase();
   if (!f) { local.set({ ...local.get(), plan }); return; }
-  await f.S.setDoc(f.S.doc(f.db, "users", user.uid), { plan, checkoutStartedAt: f.S.serverTimestamp() }, { merge: true });
+  try { await f.S.setDoc(f.S.doc(f.db, "users", user.uid), { plan, checkoutStartedAt: f.S.serverTimestamp() }, { merge: true }); }
+  catch (e) { console.warn("Plan not saved:", e && (e.code || e.message)); }
 }
 
 export function checkoutUrl(plan, user) {
@@ -144,7 +150,11 @@ export function errText(e) {
   if (c.includes("popup-closed")) return "The Google window was closed before signing in.";
   if (c.includes("too-many-requests")) return "Too many attempts. Please wait a moment and try again.";
   if (c.includes("network")) return "Network error. Please check your connection and try again.";
-  return "Something went wrong. Please try again.";
+  if (c.includes("unauthorized-domain")) return "This website is not yet approved for sign-in. Please try again later. (unauthorized-domain)";
+  if (c.includes("operation-not-allowed")) return "This sign-in method is not enabled yet. (operation-not-allowed)";
+  if (c.includes("popup-blocked")) return "Your browser blocked the Google window. Please allow pop-ups for this site and try again.";
+  if (c.includes("cancelled-popup-request")) return "Please finish the Google sign-in window that is already open.";
+  return "Something went wrong. Please try again." + (c ? " (" + String(c).slice(0, 80) + ")" : "");
 }
 
 export function showAlert(el, msg, type = "err") {
