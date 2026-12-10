@@ -151,3 +151,8 @@ svg{display:block}
 .pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:#667085;cursor:pointer;display:grid;place-items:center;border-radius:6px;padding:0}
 .pw-eye:hover{color:#344054;background:#F2F4F7}
 .pw-eye:focus-visible{outline:2px solid #84ADFF}
+.paystep{margin-top:16px;padding:16px;border:1px solid #B2CCFF;background:#EFF4FF;border-radius:10px;font-size:14px;color:var(--ink-2)}
+.paystep b{display:block;font-size:15px;margin-bottom:6px;color:var(--ink)}
+.paystep p{margin:0 0 8px;line-height:1.55}
+.paystep a{color:var(--brand);font-weight:600}
+.paystep .btn{margin-top:6px}

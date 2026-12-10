@@ -53,6 +53,7 @@ body{background:var(--bg-alt)}
 .ctable tr:last-child td{border-bottom:0}
 .ctable a{color:var(--brand);font-weight:600}
 .pill-s{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:12px;background:var(--bg-alt);color:var(--muted)}
+.pill-s.g{background:#ECFDF3;color:#067647}
 .pill-s.y{background:#FFFAEB;color:#B54708}
 .gate .btn svg{margin-right:2px}
 .gate-links{font-size:14px;margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
@@ -93,7 +94,7 @@ body{background:var(--bg-alt)}
 <nav class="tabsbar" id="tabsbar" style="display:none"><button class="tb on" data-v="chats">Chats</button><button class="tb" data-v="customers">Customers</button><button class="tb" data-v="team">Team</button></nav>
 <section class="customers" id="customers" style="display:none">
   <div class="cust-head"><div><h2>Customers</h2><p id="custCount">Everyone who created an account, including people who did not finish paying.</p></div><button class="btn btn-secondary" id="csv" type="button" style="width:auto">Export CSV</button></div>
-  <div class="tablewrap"><table class="ctable"><thead><tr><th>Name</th><th>Email</th><th>Plan</th><th>Signed up</th><th>Went to payment</th><th></th></tr></thead><tbody id="custBody"><tr><td colspan="6">Loading...</td></tr></tbody></table></div>
+  <div class="tablewrap"><table class="ctable"><thead><tr><th>Name</th><th>Email</th><th>Plan</th><th>Signed up</th><th>Went to payment</th><th>Says paid</th><th></th></tr></thead><tbody id="custBody"><tr><td colspan="7">Loading...</td></tr></tbody></table></div>
 </section>
 <section class="customers" id="team" style="display:none">
   <div class="cust-head"><div><h2>Team</h2><p>People who can open this admin panel. Add as many admins as you need.</p></div></div>
@@ -280,11 +281,12 @@ async function loadCustomers() {
       <td>${esc(c.plan || "—")}</td>
       <td>${when(c.createdAt)}</td>
       <td>${c.checkoutStartedAt ? '<span class="pill-s y">Yes · ' + when(c.checkoutStartedAt) + (c.checkoutAttempts > 1 ? " · " + c.checkoutAttempts + "×" : "") + "</span>" : '<span class="pill-s">Not yet</span>'}</td>
-      <td>${c.email ? `<a href="mailto:${esc(c.email)}?subject=${encodeURIComponent("Your Somma account")}">Email</a>` : ""}</td></tr>`).join("") : '<tr><td colspan="6">No customers yet</td></tr>';
-  }, e => { $("custBody").innerHTML = '<tr><td colspan="6" style="color:#D92D20">Could not load customers (' + esc(e.code || e.message) + ')</td></tr>'; });
+      <td>${c.paidClaimedAt ? '<span class="pill-s g">Yes · ' + when(c.paidClaimedAt) + '</span>' : '<span class="pill-s">No</span>'}</td>
+      <td>${c.email ? `<a href="mailto:${esc(c.email)}?subject=${encodeURIComponent("Your Somma account")}">Email</a>` : ""}</td></tr>`).join("") : '<tr><td colspan="7">No customers yet</td></tr>';
+  }, e => { $("custBody").innerHTML = '<tr><td colspan="7" style="color:#D92D20">Could not load customers (' + esc(e.code || e.message) + ')</td></tr>'; });
 }
 $("csv").addEventListener("click", () => {
-  const rows = [["First name","Last name","Email","Plan","Signed up","Went to payment","Payment attempts"]].concat(customers.map(c => [c.firstName||"", c.lastName||"", c.email||"", c.plan||"", c.createdAt&&c.createdAt.toDate?c.createdAt.toDate().toISOString():"", c.checkoutStartedAt&&c.checkoutStartedAt.toDate?c.checkoutStartedAt.toDate().toISOString():"", c.checkoutAttempts||0]));
+  const rows = [["First name","Last name","Email","Plan","Signed up","Went to payment","Payment attempts","Says paid"]].concat(customers.map(c => [c.firstName||"", c.lastName||"", c.email||"", c.plan||"", c.createdAt&&c.createdAt.toDate?c.createdAt.toDate().toISOString():"", c.checkoutStartedAt&&c.checkoutStartedAt.toDate?c.checkoutStartedAt.toDate().toISOString():"", c.checkoutAttempts||0, c.paidClaimedAt&&c.paidClaimedAt.toDate?c.paidClaimedAt.toDate().toISOString():""]));
   const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "somma-customers.csv"; a.click();
 });

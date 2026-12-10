@@ -9,7 +9,7 @@ export const CONFIG = {
     messagingSenderId: "401532332844",
     appId: "1:401532332844:web:803bd5515e8d58d0cc9a89"
   },
-  // Card payment link for each plan (Stripe Payment Link or GoHighLevel checkout)
+  // Card payment link for each plan (Payoneer reusable payment links)
   checkout: { Basic: "", Standard: "", Premium: "" },
   // GoHighLevel white-label login, e.g. https://app.thesommaco.com
   ghlLogin: "",
@@ -163,9 +163,19 @@ export async function choosePlan(user, plan) {
   catch (e) { console.warn("Plan not saved:", e && (e.code || e.message)); }
 }
 
+/* Customer clicked "I've completed payment" (Payoneer does not send them back automatically) */
+export async function markPaid(user, plan) {
+  notifyAdmin("PAID? " + plan + " plan: check Payoneer", { name: ((user.first || "") + " " + (user.last || "")).trim(), email: user.email || "", plan, price: "$" + (PLANS[plan] ? PLANS[plan].price : "") + "/month", note: "Customer says they paid on Payoneer. Check Payoneer > Activity for this payment, then send their GoHighLevel login to this email." });
+  if (!hasFirebase()) return;
+  const f = await store();
+  try { await f.S.setDoc(f.S.doc(f.db, "users", user.uid), { plan, paidClaimedAt: f.S.serverTimestamp() }, { merge: true }); }
+  catch (e) { console.warn("Not saved:", e && (e.code || e.message)); }
+}
+
 export function checkoutUrl(plan, user) {
   const base = CONFIG.checkout[plan];
   if (!base) return null;
+  if (/payoneer\.com/i.test(base)) return base;   // Payoneer links are used exactly as created
   const q = new URLSearchParams({
     prefilled_email: user.email || "",
     client_reference_id: user.uid || "",
