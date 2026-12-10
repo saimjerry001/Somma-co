@@ -13,7 +13,10 @@ export const CONFIG = {
   checkout: { Basic: "", Standard: "", Premium: "" },
   // GoHighLevel white-label login, e.g. https://app.thesommaco.com
   ghlLogin: "",
-  supportEmail: "hello@thesommaco.com"
+  supportEmail: "hello@thesommaco.com",
+  // Live chat: who can open /admin.html, and where new-chat alerts are emailed
+  adminEmails: [],
+  notifyEmail: ""
 };
 /* ============================================================== */
 
@@ -24,7 +27,7 @@ export const PLANS = {
 };
 
 const FB_VER = "13.5.0";
-const hasFirebase = () => !!CONFIG.firebase.apiKey;
+export const hasFirebase = () => !!CONFIG.firebase.apiKey;
 let fb = null;
 
 export async function firebase() {
@@ -41,7 +44,7 @@ export async function firebase() {
 }
 
 /* Firestore (database) is loaded only when it is actually needed */
-async function store() {
+export async function store() {
   const f = await firebase();
   if (!f.S) {
     f.S = await import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-firestore.js`);

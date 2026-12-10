@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support inbox | Somma</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/assets/app.css">
+<style>
+body{background:var(--bg-alt)}
+.inbox{display:grid;grid-template-columns:340px 1fr;height:calc(100vh - 73px);background:#fff;max-width:1400px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.list{border-right:1px solid var(--line);overflow-y:auto}
+.list h2{font-size:14px;font-weight:600;color:var(--soft-text);padding:16px 20px;border-bottom:1px solid var(--line);margin:0}
+.item{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 20px;cursor:pointer;font:inherit}
+.item:hover{background:var(--bg-alt)}
+.item.on{background:var(--brand-50)}
+.item .t{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}
+.item .t time{font-weight:400;font-size:12px;color:var(--soft-text);white-space:nowrap}
+.item p{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.item .badge{display:inline-block;width:8px;height:8px;border-radius:50%;background:#F04438;margin-right:6px;vertical-align:middle}
+.conv{display:flex;flex-direction:column;min-width:0}
+.conv-head{padding:14px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.conv-head b{display:block}
+.conv-head span{font-size:13px;color:var(--muted)}
+.conv-head a{font-size:14px;font-weight:600;color:var(--brand)}
+.msgs{flex:1;overflow-y:auto;padding:24px;background:var(--bg-alt);display:flex;flex-direction:column;gap:10px}
+.m{max-width:70%;padding:10px 14px;border-radius:14px;font-size:15px;white-space:pre-wrap;word-wrap:break-word}
+.m.visitor{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.m.agent{background:var(--brand);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.m time{display:block;font-size:11px;opacity:.65;margin-top:4px}
+.reply{display:flex;gap:10px;padding:14px 24px;border-top:1px solid var(--line)}
+.reply textarea{flex:1;font:inherit;font-size:15px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;resize:none;height:46px;outline:none}
+.reply .btn{width:auto}
+.empty{margin:auto;color:var(--soft-text);text-align:center;padding:40px}
+.gate{max-width:400px;margin:96px auto;text-align:center;padding:0 20px}
+.gate h1{font-size:26px;font-weight:600;margin-bottom:8px}
+.gate p{color:var(--muted);margin-bottom:24px}
+@media(max-width:800px){.inbox{grid-template-columns:1fr}.inbox.chatting .list{display:none}.inbox:not(.chatting) .conv{display:none}}
+</style>
+</head>
+<body>
+<header class="apphead" style="background:#fff"><div class="in" style="max-width:1400px">
+  <a href="/" class="brand"><img src="/assets/logo-mark.svg" alt="" width="32" height="32" class="mark">somma <span style="font-weight:500;color:var(--soft-text);font-size:15px;margin-left:6px">Support inbox</span></a>
+  <div class="user"><span id="who"></span><button id="logout" type="button" style="display:none">Log out</button></div>
+</div></header>
+
+<div class="gate" id="gate">
+  <h1>Support inbox</h1>
+  <p>Log in with the admin Google account to read and reply to chats.</p>
+  <div id="alert" class="alert"></div>
+  <button class="btn btn-secondary" id="googleBtn" type="button">Log in with Google</button>
+</div>
+
+<main class="inbox" id="inbox" style="display:none">
+  <aside class="list"><h2>Conversations</h2><div id="list"></div></aside>
+  <section class="conv" id="conv"><div class="empty" id="empty">Select a conversation</div></section>
+</main>
+
+<script type="module">
+import { CONFIG, preload, google, firebase, store, logOut, errText, showAlert } from "/assets/app.js";
+preload();
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const when = ts => { if (!ts || !ts.toDate) return ""; const d = ts.toDate(); return d.toDateString() === new Date().toDateString() ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString([], { day: "numeric", month: "short" }); };
+const isAdmin = u => u && u.email && CONFIG.adminEmails.map(e => e.toLowerCase()).includes(u.email.toLowerCase());
+
+let current = null, unsubMsgs = null, chats = {};
+
+$("googleBtn").addEventListener("click", async () => {
+  try { await google(); location.reload(); } catch (e) { showAlert($("alert"), errText(e)); }
+});
+$("logout").addEventListener("click", async () => { await logOut(); location.reload(); });
+
+const f = await firebase();
+if (!f) showAlert($("alert"), "Firebase is not configured.");
+else f.A.onAuthStateChanged(f.auth, async u => {
+  if (!u || u.isAnonymous) return;
+  $("who").textContent = u.email; $("logout").style.display = "inline";
+  if (!isAdmin(u)) { showAlert($("alert"), "This account (" + u.email + ") is not an admin."); return; }
+  $("gate").style.display = "none"; $("inbox").style.display = "grid";
+  const g = await store();
+  const q = g.S.query(g.S.collection(g.db, "chats"), g.S.orderBy("updatedAt", "desc"));
+  g.S.onSnapshot(q, snap => {
+    chats = {};
+    $("list").innerHTML = snap.empty ? '<p class="empty">No conversations yet</p>' : "";
+    snap.forEach(d => {
+      const c = d.data(); chats[d.id] = c;
+      $("list").insertAdjacentHTML("beforeend", `<button class="item ${d.id === current ? "on" : ""}" data-id="${d.id}">
+        <div class="t"><span>${c.unread && c.lastFrom === "visitor" ? '<i class="badge"></i>' : ""}${esc(c.name || "Visitor")}</span><time>${when(c.updatedAt)}</time></div>
+        <p>${c.lastFrom === "agent" ? "You: " : ""}${esc(c.lastMessage)}</p></button>`);
+    });
+    if (current && chats[current]) header(current);
+  }, e => showAlert($("alert"), "Could not load chats: " + (e.code || e.message)));
+  $("list").addEventListener("click", e => { const b = e.target.closest(".item"); if (b) open(b.dataset.id); });
+});
+
+function header(id) {
+  const c = chats[id] || {};
+  const h = document.querySelector(".conv-head");
+  if (h) h.innerHTML = `<div><b>${esc(c.name || "Visitor")}</b><span>${esc(c.email || "")}${c.page ? " · from " + esc(c.page) : ""}</span></div>
+    <div style="display:flex;gap:16px;align-items:center">${c.email ? `<a href="mailto:${esc(c.email)}?subject=${encodeURIComponent("Re: your message to Somma")}">Reply by email</a>` : ""}<a href="#" id="back" style="display:none">Back</a></div>`;
+  const back = document.getElementById("back");
+  if (back) { if (innerWidth <= 800) back.style.display = "inline"; back.onclick = ev => { ev.preventDefault(); $("inbox").classList.remove("chatting"); }; }
+}
+
+async function open(id) {
+  current = id; $("inbox").classList.add("chatting");
+  document.querySelectorAll(".item").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+  $("conv").innerHTML = `<div class="conv-head"></div><div class="msgs" id="msgs"></div>
+    <form class="reply" id="reply"><textarea id="txt" placeholder="Write a reply..."></textarea><button class="btn btn-primary" type="submit">Send</button></form>`;
+  header(id);
+  const g = await store();
+  if (unsubMsgs) unsubMsgs();
+  const q = g.S.query(g.S.collection(g.db, "chats", id, "messages"), g.S.orderBy("createdAt", "asc"));
+  unsubMsgs = g.S.onSnapshot(q, snap => {
+    const box = $("msgs"); if (!box) return;
+    box.innerHTML = "";
+    snap.forEach(d => { const m = d.data(); box.insertAdjacentHTML("beforeend", `<div class="m ${m.from}">${esc(m.text)}<time>${when(m.createdAt)}</time></div>`); });
+    box.scrollTop = box.scrollHeight;
+  });
+  if (chats[id] && chats[id].unread) g.S.updateDoc(g.S.doc(g.db, "chats", id), { unread: false }).catch(() => {});
+  const txt = $("txt");
+  txt.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("reply").requestSubmit(); } });
+  $("reply").addEventListener("submit", async e => {
+    e.preventDefault();
+    const text = txt.value.trim(); if (!text) return; txt.value = "";
+    const now = g.S.serverTimestamp();
+    try {
+      await g.S.addDoc(g.S.collection(g.db, "chats", id, "messages"), { from: "agent", text, createdAt: now });
+      await g.S.updateDoc(g.S.doc(g.db, "chats", id), { lastMessage: text.slice(0, 200), lastFrom: "agent", updatedAt: now, unread: false });
+    } catch (err) { txt.value = text; alert("Not sent: " + (err.code || err.message)); }
+  });
+  txt.focus();
+}
+</script>
+</body>
+</html>

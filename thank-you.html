@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Thank you | Somma</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, follow">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -38,6 +38,6 @@
 import { currentUser } from "/assets/app.js";
 try { const u = await currentUser(); if (u && u.email) document.getElementById("em").textContent = u.email; } catch {}
 </script>
-<script src="/assets/chat.js" defer></script>
+<script type="module" src="/assets/chat.js"></script>
 </body>
 </html>

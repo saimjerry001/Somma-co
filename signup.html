@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Create your account | Somma</title>
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, follow">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -34,6 +34,7 @@
         <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="new-password" minlength="8" required><p class="hint">Must be at least 8 characters.</p></div>
         <button class="btn btn-primary" type="submit" id="submitBtn">Create account</button>
+        <p class="hint" style="font-size:13px;color:var(--soft-text);margin-top:12px;text-align:center">By creating an account, you agree to our <a href="/terms.html" style="color:var(--brand)">Terms</a> and <a href="/privacy.html" style="color:var(--brand)">Privacy Policy</a>.</p>
       </form>
       <p class="auth-foot">Already have an account? <a href="/login.html" id="loginLink">Log in</a></p>
     </div>
@@ -76,6 +77,6 @@ document.getElementById("googleBtn").addEventListener("click", async () => {
   try { await google(plan); next(); } catch (err) { showAlert(alertEl, errText(err)); }
 });
 </script>
-<script src="/assets/chat.js" defer></script>
+<script type="module" src="/assets/chat.js"></script>
 </body>
 </html>
