@@ -71,6 +71,7 @@ export async function signUp({ first, last, email, password, plan }) {
   const cred = await f.A.createUserWithEmailAndPassword(f.auth, email, password);
   await f.A.updateProfile(cred.user, { displayName: `${first} ${last}`.trim() });
   await saveProfile(cred.user, { firstName: first, lastName: last, plan });
+  notifyAdmin("New sign-up: " + first + " " + last, { name: first + " " + last, email, plan: plan || "" , method: "Email" });
 }
 
 export async function logIn(email, password) {
@@ -93,7 +94,8 @@ async function googleNow(plan) {
   const f = fb;
   const res = await f.A.signInWithPopup(f.auth, new f.A.GoogleAuthProvider());
   const [first, ...rest] = (res.user.displayName || "").split(" ");
-  await saveProfile(res.user, { firstName: first || "", lastName: rest.join(" "), ...(plan ? { plan } : {}) });
+  const isNew = await saveProfile(res.user, { firstName: first || "", lastName: rest.join(" "), ...(plan ? { plan } : {}) });
+  if (isNew) notifyAdmin("New sign-up: " + (res.user.displayName || res.user.email), { name: res.user.displayName || "", email: res.user.email, plan: plan || "", method: "Google" });
 }
 
 export async function resetPassword(email) {
@@ -109,8 +111,20 @@ export async function logOut() {
 }
 
 async function saveProfile(user, data) {
-  try { await writeProfile(user, data); }
-  catch (e) { console.warn("Profile not saved:", e && (e.code || e.message)); }
+  try { return await writeProfile(user, data); }
+  catch (e) { console.warn("Profile not saved:", e && (e.code || e.message)); return false; }
+}
+
+/* Email the admin about new sign-ups and checkout attempts (via FormSubmit) */
+export function notifyAdmin(subject, fields) {
+  if (!CONFIG.notifyEmail) return;
+  try {
+    fetch("https://formsubmit.co/ajax/" + encodeURIComponent(CONFIG.notifyEmail), {
+      method: "POST", keepalive: true,
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ _subject: subject + " — Somma", _template: "table", _captcha: "false", ...fields, admin: location.origin + "/admin.html" })
+    }).catch(() => {});
+  } catch {}
 }
 
 async function writeProfile(user, data) {
@@ -123,6 +137,7 @@ async function writeProfile(user, data) {
     ...(snap.exists() ? {} : { createdAt: f.S.serverTimestamp() }),
     updatedAt: f.S.serverTimestamp()
   }, { merge: true });
+  return !snap.exists();
 }
 
 /* Returns {uid, first, last, email, plan} or null */
@@ -141,9 +156,10 @@ export async function currentUser() {
 }
 
 export async function choosePlan(user, plan) {
+  notifyAdmin("Checkout started: " + plan + " plan", { name: ((user.first || "") + " " + (user.last || "")).trim(), email: user.email || "", plan, price: "$" + (PLANS[plan] ? PLANS[plan].price : "") + "/month", note: "Customer clicked Continue to payment. If no payment arrives, follow up by email." });
   if (!hasFirebase()) { local.set({ ...local.get(), plan }); return; }
   const f = await store();
-  try { await f.S.setDoc(f.S.doc(f.db, "users", user.uid), { plan, checkoutStartedAt: f.S.serverTimestamp() }, { merge: true }); }
+  try { await f.S.setDoc(f.S.doc(f.db, "users", user.uid), { plan, checkoutStartedAt: f.S.serverTimestamp(), checkoutAttempts: f.S.increment(1) }, { merge: true }); }
   catch (e) { console.warn("Plan not saved:", e && (e.code || e.message)); }
 }
 
@@ -203,4 +219,9 @@ export async function adminCreate(email, password) {
 export async function resendVerification() {
   const f = await firebase();
   if (f.auth.currentUser) await f.A.sendEmailVerification(f.auth.currentUser);
+}
+
+export async function sendReset(email) {
+  const f = await firebase();
+  await f.A.sendPasswordResetEmail(f.auth, email);
 }

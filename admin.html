@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/assets/app.css">
 <style>
 body{background:var(--bg-alt)}
-.inbox{display:grid;grid-template-columns:340px 1fr;height:calc(100vh - 73px);background:#fff;max-width:1400px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.inbox{display:grid;grid-template-columns:340px 1fr;height:calc(100vh - 126px);background:#fff;max-width:1400px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
 .list{border-right:1px solid var(--line);overflow-y:auto}
 .list h2{font-size:14px;font-weight:600;color:var(--soft-text);padding:16px 20px;border-bottom:1px solid var(--line);margin:0}
 .item{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 20px;cursor:pointer;font:inherit}
@@ -39,6 +39,21 @@ body{background:var(--bg-alt)}
 .gate{max-width:400px;margin:96px auto;text-align:center;padding:0 20px}
 .gate h1{font-size:26px;font-weight:600;margin-bottom:8px}
 .gate p{color:var(--muted);margin-bottom:24px}
+.tabsbar{max-width:1400px;margin:0 auto;background:#fff;border:1px solid var(--line);border-top:0;display:flex;gap:4px;padding:8px 12px}
+.tb{background:none;border:0;font:inherit;font-weight:600;font-size:14px;color:var(--muted);padding:8px 14px;border-radius:6px;cursor:pointer}
+.tb.on{background:var(--brand-50);color:var(--brand)}
+.customers{max-width:1400px;margin:0 auto;background:#fff;border:1px solid var(--line);border-top:0;padding:24px;min-height:calc(100vh - 130px)}
+.cust-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+.cust-head h2{font-size:20px;font-weight:600}
+.cust-head p{color:var(--muted);font-size:14px;margin-top:4px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.ctable{width:100%;border-collapse:collapse;font-size:14px}
+.ctable th{background:var(--bg-alt);text-align:left;font-weight:600;color:var(--soft-text);padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ctable td{padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ctable tr:last-child td{border-bottom:0}
+.ctable a{color:var(--brand);font-weight:600}
+.pill-s{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:12px;background:var(--bg-alt);color:var(--muted)}
+.pill-s.y{background:#FFFAEB;color:#B54708}
 @media(max-width:800px){.inbox{grid-template-columns:1fr}.inbox.chatting .list{display:none}.inbox:not(.chatting) .conv{display:none}}
 </style>
 </head>
@@ -57,19 +72,24 @@ body{background:var(--bg-alt)}
     <div class="field"><label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password" minlength="8"></div>
     <button class="btn btn-primary" type="submit" id="aLogin">Log in</button>
   </form>
-  <p style="font-size:14px;margin-top:16px">First time? <a href="#" id="aCreate" style="color:var(--brand);font-weight:600">Create the admin account</a></p>
+  <p style="font-size:14px;margin-top:16px"><a href="#" id="aForgot" style="color:var(--brand);font-weight:600">Forgot password?</a> · First time? <a href="#" id="aCreate" style="color:var(--brand);font-weight:600">Create the admin account</a></p>
   <p style="font-size:14px;margin-top:8px;display:none" id="verifyBox">Email not verified yet. Open the link we sent to your inbox, then log in again. <a href="#" id="aResend" style="color:var(--brand);font-weight:600">Resend email</a></p>
   <div class="divider">or</div>
   <button class="btn btn-secondary" id="googleBtn" type="button">Log in with Google</button>
 </div>
 
+<nav class="tabsbar" id="tabsbar" style="display:none"><button class="tb on" data-v="chats">Chats</button><button class="tb" data-v="customers">Customers</button></nav>
+<section class="customers" id="customers" style="display:none">
+  <div class="cust-head"><div><h2>Customers</h2><p id="custCount">Everyone who created an account, including people who did not finish paying.</p></div><button class="btn btn-secondary" id="csv" type="button" style="width:auto">Export CSV</button></div>
+  <div class="tablewrap"><table class="ctable"><thead><tr><th>Name</th><th>Email</th><th>Plan</th><th>Signed up</th><th>Went to payment</th><th></th></tr></thead><tbody id="custBody"><tr><td colspan="6">Loading...</td></tr></tbody></table></div>
+</section>
 <main class="inbox" id="inbox" style="display:none">
   <aside class="list"><h2>Conversations</h2><div id="list"></div></aside>
   <section class="conv" id="conv"><div class="empty" id="empty">Select a conversation</div></section>
 </main>
 
 <script type="module">
-import { CONFIG, preload, google, firebase, store, logOut, errText, showAlert, adminLogin, adminCreate, resendVerification } from "/assets/app.js";
+import { CONFIG, preload, google, firebase, store, logOut, errText, showAlert, adminLogin, adminCreate, resendVerification, sendReset } from "/assets/app.js";
 preload();
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -96,6 +116,13 @@ $("aCreate").addEventListener("click", async e => {
   try { await adminCreate(em, pw); showAlert($("alert"), "Account created. We sent a verification link to " + em + ". Open it, then come back and log in.", "ok"); }
   catch (err) { showAlert($("alert"), errText(err)); }
 });
+$("aForgot").addEventListener("click", async e => {
+  e.preventDefault();
+  const em = $("aEmail").value.trim();
+  if (!em) return showAlert($("alert"), "Enter your email first.");
+  try { await sendReset(em); showAlert($("alert"), "Password reset link sent to " + em + ". Check the inbox (and spam).", "ok"); }
+  catch (err) { showAlert($("alert"), errText(err)); }
+});
 $("aResend").addEventListener("click", async e => { e.preventDefault(); try { await resendVerification(); showAlert($("alert"), "Verification email sent again.", "ok"); } catch (err) { showAlert($("alert"), errText(err)); } });
 
 const f = await firebase();
@@ -106,7 +133,14 @@ else f.A.onAuthStateChanged(f.auth, async u => {
   if (!isAdmin(u)) { showAlert($("alert"), "This account (" + u.email + ") is not an admin."); return; }
   if (!u.emailVerified) { await u.reload(); if (!f.auth.currentUser.emailVerified) { $("verifyBox").style.display = "block"; showAlert($("alert"), "Please verify " + u.email + " first. Check that inbox for the Firebase email."); return; } }
   try { await f.auth.currentUser.getIdToken(true); } catch {}   // refresh token so "email verified" reaches the database rules
-  $("gate").style.display = "none"; $("inbox").style.display = "grid";
+  $("gate").style.display = "none"; $("inbox").style.display = "grid"; $("tabsbar").style.display = "flex";
+  $("tabsbar").addEventListener("click", e => {
+    const b = e.target.closest(".tb"); if (!b) return;
+    document.querySelectorAll(".tb").forEach(x => x.classList.toggle("on", x === b));
+    const cust = b.dataset.v === "customers";
+    $("inbox").style.display = cust ? "none" : "grid"; $("customers").style.display = cust ? "block" : "none";
+    if (cust) loadCustomers();
+  });
   $("list").innerHTML = '<p class="empty">Loading...</p>';
   const g = await store();
   const q = g.S.query(g.S.collection(g.db, "chats"), g.S.orderBy("updatedAt", "desc"));
@@ -122,6 +156,30 @@ else f.A.onAuthStateChanged(f.auth, async u => {
     if (current && chats[current]) header(current);
   }, e => { $("list").innerHTML = '<p class="empty" style="color:#D92D20">Could not load chats (' + esc(e.code || e.message) + '). Check that the new Firestore Rules are published.</p>'; });
   $("list").addEventListener("click", e => { const b = e.target.closest(".item"); if (b) open(b.dataset.id); });
+});
+
+let customersLoaded = false, customers = [];
+async function loadCustomers() {
+  if (customersLoaded) return; customersLoaded = true;
+  const g = await store();
+  const q = g.S.query(g.S.collection(g.db, "users"), g.S.orderBy("createdAt", "desc"));
+  g.S.onSnapshot(q, snap => {
+    customers = [];
+    snap.forEach(d => customers.push({ id: d.id, ...d.data() }));
+    $("custCount").textContent = customers.length + " customer" + (customers.length === 1 ? "" : "s") + " · everyone who created an account, including people who did not finish paying.";
+    $("custBody").innerHTML = customers.length ? customers.map(c => `<tr>
+      <td>${esc(((c.firstName || "") + " " + (c.lastName || "")).trim() || "—")}</td>
+      <td>${esc(c.email || "")}</td>
+      <td>${esc(c.plan || "—")}</td>
+      <td>${when(c.createdAt)}</td>
+      <td>${c.checkoutStartedAt ? '<span class="pill-s y">Yes · ' + when(c.checkoutStartedAt) + (c.checkoutAttempts > 1 ? " · " + c.checkoutAttempts + "×" : "") + "</span>" : '<span class="pill-s">Not yet</span>'}</td>
+      <td>${c.email ? `<a href="mailto:${esc(c.email)}?subject=${encodeURIComponent("Your Somma account")}">Email</a>` : ""}</td></tr>`).join("") : '<tr><td colspan="6">No customers yet</td></tr>';
+  }, e => { $("custBody").innerHTML = '<tr><td colspan="6" style="color:#D92D20">Could not load customers (' + esc(e.code || e.message) + ')</td></tr>'; });
+}
+$("csv").addEventListener("click", () => {
+  const rows = [["First name","Last name","Email","Plan","Signed up","Went to payment","Payment attempts"]].concat(customers.map(c => [c.firstName||"", c.lastName||"", c.email||"", c.plan||"", c.createdAt&&c.createdAt.toDate?c.createdAt.toDate().toISOString():"", c.checkoutStartedAt&&c.checkoutStartedAt.toDate?c.checkoutStartedAt.toDate().toISOString():"", c.checkoutAttempts||0]));
+  const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "somma-customers.csv"; a.click();
 });
 
 function header(id) {
