@@ -2,10 +2,12 @@
 export const CONFIG = {
   // Firebase project settings (Firebase console > Project settings > Your apps > Web app)
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    appId: ""
+    apiKey: "AIzaSyBXfQqB-aw_OlOFUV3g6Va9ouS0rG69fuQ",
+    authDomain: "thesommaco.firebaseapp.com",
+    projectId: "thesommaco",
+    storageBucket: "thesommaco.firebasestorage.app",
+    messagingSenderId: "401532332844",
+    appId: "1:401532332844:web:803bd5515e8d58d0cc9a89"
   },
   // Card payment link for each plan (Stripe Payment Link or GoHighLevel checkout)
   checkout: { Basic: "", Standard: "", Premium: "" },
@@ -21,7 +23,7 @@ export const PLANS = {
   Premium:  { price: 50, desc: "Every tool, including Voice AI, Conversation AI, WhatsApp and courses." }
 };
 
-const FB_VER = "10.12.2";
+const FB_VER = "13.5.0";
 const hasFirebase = () => !!CONFIG.firebase.apiKey;
 let fb = null;
 
