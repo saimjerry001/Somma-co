@@ -168,7 +168,7 @@ async function startChat(e) {
     setMode(true); await connect(); el.text.focus();
   } catch (err) {
     console.warn(err);
-    el.err.textContent = "Could not start the chat. Please email " + CONFIG.supportEmail + ".";
+    el.err.textContent = "Could not start the chat (" + ((err && (err.code || err.message)) || "error") + "). Please email " + CONFIG.supportEmail + ".";
     b.disabled = false; b.textContent = "Start chat";
   }
 }
@@ -178,7 +178,7 @@ async function sendMsg(e) {
   const text = el.text.value.trim(); if (!text) return;
   el.text.value = "";
   try { await writeMessage(text, false); }
-  catch { el.body.insertAdjacentHTML("beforeend", '<p class="sc-note">Message not sent. Please try again.</p>'); el.text.value = text; }
+  catch (err) { el.body.insertAdjacentHTML("beforeend", '<p class="sc-note">Message not sent (' + ((err && err.code) || "error") + '). Please try again.</p>'); el.text.value = text; }
 }
 
 function init() {

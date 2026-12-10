@@ -13,10 +13,10 @@ export const CONFIG = {
   checkout: { Basic: "", Standard: "", Premium: "" },
   // GoHighLevel white-label login, e.g. https://app.thesommaco.com
   ghlLogin: "",
-  supportEmail: "hello@thesommaco.com",
+  supportEmail: "support@thesommaco.com",
   // Live chat: who can open /admin.html, and where new-chat alerts are emailed
-  adminEmails: [],
-  notifyEmail: ""
+  adminEmails: ["support@thesommaco.com"],
+  notifyEmail: "support@thesommaco.com"
 };
 /* ============================================================== */
 
@@ -186,4 +186,21 @@ export function showAlert(el, msg, type = "err") {
 export function busy(btn, on, label) {
   if (on) { btn.dataset.label = btn.innerHTML; btn.disabled = true; btn.textContent = label || "Please wait..."; }
   else { btn.disabled = false; if (btn.dataset.label) btn.innerHTML = btn.dataset.label; }
+}
+
+/* Admin (email + password) */
+export async function adminLogin(email, password) {
+  const f = await firebase();
+  const cred = await f.A.signInWithEmailAndPassword(f.auth, email, password);
+  return cred.user;
+}
+export async function adminCreate(email, password) {
+  const f = await firebase();
+  const cred = await f.A.createUserWithEmailAndPassword(f.auth, email, password);
+  await f.A.sendEmailVerification(cred.user);
+  return cred.user;
+}
+export async function resendVerification() {
+  const f = await firebase();
+  if (f.auth.currentUser) await f.A.sendEmailVerification(f.auth.currentUser);
 }
