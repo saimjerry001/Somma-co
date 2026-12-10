@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Support inbox | Somma</title>
+<title>Admin panel | Somma</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -54,34 +54,53 @@ body{background:var(--bg-alt)}
 .ctable a{color:var(--brand);font-weight:600}
 .pill-s{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:12px;background:var(--bg-alt);color:var(--muted)}
 .pill-s.y{background:#FFFAEB;color:#B54708}
+.gate .btn svg{margin-right:2px}
+.gate-links{font-size:14px;margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.gate-links a,.gate-note a{color:var(--brand);font-weight:600}
+.gate-links span{color:var(--soft-text)}
+.gate-note{font-size:14px;margin-top:12px}
+.addrow{display:flex;gap:10px;max-width:520px}
+.addrow input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;outline:none}
+.addrow input:focus{border-color:#84ADFF;box-shadow:0 0 0 4px #D1E0FF}
+.addrow .btn{width:auto;white-space:nowrap}
+.rm{background:none;border:0;color:#D92D20;font:inherit;font-weight:600;font-size:14px;cursor:pointer;padding:0}
+.team-help{font-size:14px;color:var(--muted);margin-top:16px;max-width:760px;line-height:1.6}
 @media(max-width:800px){.inbox{grid-template-columns:1fr}.inbox.chatting .list{display:none}.inbox:not(.chatting) .conv{display:none}}
 </style>
 </head>
 <body>
 <header class="apphead" style="background:#fff"><div class="in" style="max-width:1400px">
-  <a href="/" class="brand"><img src="/assets/logo-mark.svg" alt="" width="32" height="32" class="mark">somma <span style="font-weight:500;color:var(--soft-text);font-size:15px;margin-left:6px">Support inbox</span></a>
+  <a href="/" class="brand"><img src="/assets/logo-mark.svg" alt="" width="32" height="32" class="mark">somma <span style="font-weight:500;color:var(--soft-text);font-size:15px;margin-left:6px">Admin</span></a>
   <div class="user"><span id="who"></span><button id="logout" type="button" style="display:none">Log out</button></div>
 </div></header>
 
 <div class="gate" id="gate">
-  <h1>Support inbox</h1>
-  <p>Log in with the admin account to read and reply to chats.</p>
+  <h1>Admin panel</h1>
+  <p>Log in to read chats, see customers and manage your team.</p>
   <div id="alert" class="alert"></div>
+  <button class="btn btn-secondary" id="googleBtn" type="button"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+  <div class="divider">or use email</div>
   <form id="adminForm" novalidate style="text-align:left">
-    <div class="field"><label for="aEmail">Email</label><input id="aEmail" type="email" value="support@thesommaco.com" autocomplete="username"></div>
+    <div class="field"><label for="aEmail">Email</label><input id="aEmail" type="email" placeholder="you@example.com" autocomplete="username"></div>
     <div class="field"><label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password" minlength="8"></div>
     <button class="btn btn-primary" type="submit" id="aLogin">Log in</button>
   </form>
-  <p style="font-size:14px;margin-top:16px"><a href="/reset-password.html?from=admin&email=support%40thesommaco.com" id="aForgot" style="color:var(--brand);font-weight:600">Forgot password?</a> · First time? <a href="#" id="aCreate" style="color:var(--brand);font-weight:600">Create the admin account</a></p>
-  <p style="font-size:14px;margin-top:8px;display:none" id="verifyBox">Email not verified yet. Open the link we sent to your inbox, then log in again. <a href="#" id="aResend" style="color:var(--brand);font-weight:600">Resend email</a></p>
-  <div class="divider">or</div>
-  <button class="btn btn-secondary" id="googleBtn" type="button">Log in with Google</button>
+  <p class="gate-links"><a href="/reset-password.html?from=admin" id="aForgot">Forgot password?</a><span>·</span><a href="#" id="aCreate">New admin? Create a password</a></p>
+  <p class="gate-note" id="verifyBox" style="display:none">Your email is not verified yet. Open the link we sent to your inbox (check Spam too), then click Log in again. <a href="#" id="aResend">Resend email</a></p>
+  <p class="gate-note" id="notAdmin" style="display:none"><a href="#" id="switchAcc">Use a different account</a></p>
 </div>
 
-<nav class="tabsbar" id="tabsbar" style="display:none"><button class="tb on" data-v="chats">Chats</button><button class="tb" data-v="customers">Customers</button></nav>
+<nav class="tabsbar" id="tabsbar" style="display:none"><button class="tb on" data-v="chats">Chats</button><button class="tb" data-v="customers">Customers</button><button class="tb" data-v="team">Team</button></nav>
 <section class="customers" id="customers" style="display:none">
   <div class="cust-head"><div><h2>Customers</h2><p id="custCount">Everyone who created an account, including people who did not finish paying.</p></div><button class="btn btn-secondary" id="csv" type="button" style="width:auto">Export CSV</button></div>
   <div class="tablewrap"><table class="ctable"><thead><tr><th>Name</th><th>Email</th><th>Plan</th><th>Signed up</th><th>Went to payment</th><th></th></tr></thead><tbody id="custBody"><tr><td colspan="6">Loading...</td></tr></tbody></table></div>
+</section>
+<section class="customers" id="team" style="display:none">
+  <div class="cust-head"><div><h2>Team</h2><p>People who can open this admin panel. Add as many admins as you need.</p></div></div>
+  <form id="addAdmin" class="addrow" novalidate><input id="newAdmin" type="email" placeholder="name@gmail.com" autocomplete="off"><button class="btn btn-primary" type="submit" id="addBtn">Add admin</button></form>
+  <div id="teamAlert" class="alert" style="margin-top:12px"></div>
+  <div class="tablewrap" style="margin-top:16px"><table class="ctable"><thead><tr><th>Email</th><th>Added</th><th>Added by</th><th></th></tr></thead><tbody id="teamBody"><tr><td colspan="4">Loading...</td></tr></tbody></table></div>
+  <p class="team-help">A new admin opens <b>thesommaco.com/admin.html</b> and clicks <b>Continue with Google</b> (for a Gmail address). For any other email they click <b>New admin? Create a password</b>, then verify their email. Main owners are set in the database rules and always have access.</p>
 </section>
 <main class="inbox" id="inbox" style="display:none">
   <aside class="list"><h2>Conversations</h2><div id="list"></div></aside>
@@ -89,54 +108,112 @@ body{background:var(--bg-alt)}
 </main>
 
 <script type="module">
-import { CONFIG, preload, google, firebase, store, logOut, errText, showAlert, adminLogin, adminCreate, resendVerification, sendReset } from "/assets/app.js";
+import { preload, firebase, store, logOut, errText, showAlert, busy } from "/assets/app.js";
 preload();
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const when = ts => { if (!ts || !ts.toDate) return ""; const d = ts.toDate(); return d.toDateString() === new Date().toDateString() ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString([], { day: "numeric", month: "short" }); };
-const isAdminEmail = em => !!em && CONFIG.adminEmails.map(e => e.toLowerCase()).includes(em.toLowerCase());
-const isAdmin = u => u && isAdminEmail(u.email);
+const alertEl = $("alert");
+const say = (msg, type) => showAlert(alertEl, msg, type);
 
-let current = null, unsubMsgs = null, chats = {};
+let current = null, unsubMsgs = null, chats = {}, me = null;
+let fb = null; firebase().then(x => fb = x).catch(() => {});
 
+/* Google: opens the window straight away (no customer profile is created for admins) */
 $("googleBtn").addEventListener("click", async () => {
-  try { await google(); location.reload(); } catch (e) { showAlert($("alert"), errText(e)); }
+  try {
+    const f = fb || await firebase();
+    await f.A.signInWithPopup(f.auth, new f.A.GoogleAuthProvider());
+  } catch (e) { say(errText(e)); }
 });
+
 $("logout").addEventListener("click", async () => { await logOut(); location.reload(); });
+$("switchAcc").addEventListener("click", async e => { e.preventDefault(); await logOut(); location.reload(); });
+
+/* keep the typed email when going to Forgot password */
+$("aForgot").addEventListener("click", e => {
+  e.preventDefault();
+  const em = $("aEmail").value.trim();
+  location.href = "/reset-password.html?from=admin" + (em ? "&email=" + encodeURIComponent(em) : "");
+});
+
 $("adminForm").addEventListener("submit", async e => {
   e.preventDefault();
-  try { await adminLogin($("aEmail").value.trim(), $("aPass").value); location.reload(); }
-  catch (err) { showAlert($("alert"), errText(err)); }
+  const em = $("aEmail").value.trim(), pw = $("aPass").value;
+  if (!em || !pw) return say("Enter your email and password.");
+  const btn = $("aLogin"); busy(btn, true, "Logging in...");
+  try { const f = await firebase(); await f.A.signInWithEmailAndPassword(f.auth, em, pw); }
+  catch (err) {
+    busy(btn, false);
+    const c = err.code || "";
+    if (c.includes("invalid-credential") || c.includes("wrong-password") || c.includes("user-not-found"))
+      say("Wrong email or password. Click \"Forgot password?\" to set a new one, or use Continue with Google.");
+    else say(errText(err));
+  }
 });
+
 $("aCreate").addEventListener("click", async e => {
   e.preventDefault();
   const em = $("aEmail").value.trim(), pw = $("aPass").value;
-  if (!isAdminEmail(em)) return showAlert($("alert"), "Only the admin email can be used here.");
-  if (pw.length < 8) return showAlert($("alert"), "Choose a password of at least 8 characters, then click Create again.");
-  try { await adminCreate(em, pw); showAlert($("alert"), "Account created. We sent a verification link to " + em + ". Open it, then come back and log in.", "ok"); }
-  catch (err) { showAlert($("alert"), errText(err)); }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return say("Type your email above first, then click \"Create a password\" again.");
+  if (pw.length < 8) return say("Type a password of at least 8 characters above, then click \"Create a password\" again.");
+  try {
+    const f = await firebase();
+    const cred = await f.A.createUserWithEmailAndPassword(f.auth, em, pw);
+    await f.A.sendEmailVerification(cred.user);
+    $("verifyBox").style.display = "block";
+    say("Account created. We sent a verification link to " + em + " (check Spam too). Open it, then click Log in.", "ok");
+  } catch (err) {
+    if ((err.code || "").includes("email-already-in-use")) say("This email already has an account. Just log in. If you don't remember the password, click \"Forgot password?\".");
+    else say(errText(err));
+  }
 });
 
-$("aResend").addEventListener("click", async e => { e.preventDefault(); try { await resendVerification(); showAlert($("alert"), "Verification email sent again.", "ok"); } catch (err) { showAlert($("alert"), errText(err)); } });
+$("aResend").addEventListener("click", async e => {
+  e.preventDefault();
+  try { const f = await firebase(); if (f.auth.currentUser) await f.A.sendEmailVerification(f.auth.currentUser); say("Verification email sent again. Check Spam too.", "ok"); }
+  catch (err) { say(errText(err)); }
+});
 
 const f = await firebase();
-if (!f) showAlert($("alert"), "Firebase is not configured.");
+if (!f) say("Firebase is not configured.");
 else f.A.onAuthStateChanged(f.auth, async u => {
   if (!u || u.isAnonymous) return;
+  me = (u.email || "").toLowerCase();
   $("who").textContent = u.email; $("logout").style.display = "inline";
-  if (!isAdmin(u)) { showAlert($("alert"), "This account (" + u.email + ") is not an admin."); return; }
-  if (!u.emailVerified) { await u.reload(); if (!f.auth.currentUser.emailVerified) { $("verifyBox").style.display = "block"; showAlert($("alert"), "Please verify " + u.email + " first. Check that inbox for the Firebase email."); return; } }
-  try { await f.auth.currentUser.getIdToken(true); } catch {}   // refresh token so "email verified" reaches the database rules
+  busy($("aLogin"), false);
+  if (!u.emailVerified) {
+    await u.reload();
+    if (!f.auth.currentUser.emailVerified) {
+      $("verifyBox").style.display = "block";
+      return say("Please verify " + u.email + " first. Open the link in that inbox (check Spam), then click Log in again.");
+    }
+  }
+  try { await f.auth.currentUser.getIdToken(true); } catch {}   // so "email verified" reaches the database rules
+  const g = await store();
+  try { await g.S.getDocs(g.S.query(g.S.collection(g.db, "chats"), g.S.limit(1))); }
+  catch (err) {
+    $("notAdmin").style.display = "block";
+    if ((err.code || "").includes("permission-denied"))
+      return say(u.email + " is logged in but is not an admin yet. An existing admin must add it in the Team tab (or the database rules are not published yet).");
+    return say("Could not open the admin panel (" + (err.code || err.message) + ").");
+  }
+  openPanel(g);
+});
+
+function openPanel(g) {
   $("gate").style.display = "none"; $("inbox").style.display = "grid"; $("tabsbar").style.display = "flex";
   $("tabsbar").addEventListener("click", e => {
     const b = e.target.closest(".tb"); if (!b) return;
     document.querySelectorAll(".tb").forEach(x => x.classList.toggle("on", x === b));
-    const cust = b.dataset.v === "customers";
-    $("inbox").style.display = cust ? "none" : "grid"; $("customers").style.display = cust ? "block" : "none";
-    if (cust) loadCustomers();
+    const v = b.dataset.v;
+    $("inbox").style.display = v === "chats" ? "grid" : "none";
+    $("customers").style.display = v === "customers" ? "block" : "none";
+    $("team").style.display = v === "team" ? "block" : "none";
+    if (v === "customers") loadCustomers();
+    if (v === "team") loadTeam();
   });
   $("list").innerHTML = '<p class="empty">Loading...</p>';
-  const g = await store();
   const q = g.S.query(g.S.collection(g.db, "chats"), g.S.orderBy("updatedAt", "desc"));
   g.S.onSnapshot(q, snap => {
     chats = {};
@@ -148,8 +225,44 @@ else f.A.onAuthStateChanged(f.auth, async u => {
         <p>${c.lastFrom === "agent" ? "You: " : ""}${esc(c.lastMessage)}</p></button>`);
     });
     if (current && chats[current]) header(current);
-  }, e => { $("list").innerHTML = '<p class="empty" style="color:#D92D20">Could not load chats (' + esc(e.code || e.message) + '). Check that the new Firestore Rules are published.</p>'; });
+  }, e => { $("list").innerHTML = '<p class="empty" style="color:#D92D20">Could not load chats (' + esc(e.code || e.message) + ').</p>'; });
   $("list").addEventListener("click", e => { const b = e.target.closest(".item"); if (b) open(b.dataset.id); });
+}
+
+/* ---------- Team (multiple admins) ---------- */
+let teamLoaded = false;
+async function loadTeam() {
+  if (teamLoaded) return; teamLoaded = true;
+  const g = await store();
+  g.S.onSnapshot(g.S.collection(g.db, "admins"), snap => {
+    const rows = [];
+    snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
+    rows.sort((x, y) => x.id.localeCompare(y.id));
+    $("teamBody").innerHTML = rows.length ? rows.map(r => `<tr>
+      <td>${esc(r.id)}${r.id === me ? ' <span class="pill-s">You</span>' : ""}</td>
+      <td>${when(r.addedAt)}</td><td>${esc(r.addedBy || "")}</td>
+      <td>${r.id === me ? "" : `<button class="rm" data-id="${esc(r.id)}">Remove</button>`}</td></tr>`).join("")
+      : '<tr><td colspan="4">No extra admins yet. Add one above.</td></tr>';
+  }, e => { $("teamBody").innerHTML = '<tr><td colspan="4" style="color:#D92D20">Could not load team (' + esc(e.code || e.message) + '). Publish the new database rules.</td></tr>'; });
+}
+$("addAdmin").addEventListener("submit", async e => {
+  e.preventDefault();
+  const em = $("newAdmin").value.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return showAlert($("teamAlert"), "Enter a valid email address.");
+  const btn = $("addBtn"); busy(btn, true, "Adding...");
+  try {
+    const g = await store();
+    await g.S.setDoc(g.S.doc(g.db, "admins", em), { email: em, addedBy: me, addedAt: g.S.serverTimestamp() });
+    $("newAdmin").value = "";
+    showAlert($("teamAlert"), em + " is now an admin. They can log in at thesommaco.com/admin.html.", "ok");
+  } catch (err) { showAlert($("teamAlert"), "Could not add admin (" + (err.code || err.message) + ")."); }
+  busy(btn, false);
+});
+$("teamBody").addEventListener("click", async e => {
+  const b = e.target.closest(".rm"); if (!b) return;
+  if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Click again to remove"; return; }
+  try { const g = await store(); await g.S.deleteDoc(g.S.doc(g.db, "admins", b.dataset.id)); }
+  catch (err) { showAlert($("teamAlert"), "Could not remove (" + (err.code || err.message) + ")."); }
 });
 
 let customersLoaded = false, customers = [];
