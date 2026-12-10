@@ -105,6 +105,7 @@ else f.A.onAuthStateChanged(f.auth, async u => {
   $("who").textContent = u.email; $("logout").style.display = "inline";
   if (!isAdmin(u)) { showAlert($("alert"), "This account (" + u.email + ") is not an admin."); return; }
   if (!u.emailVerified) { await u.reload(); if (!f.auth.currentUser.emailVerified) { $("verifyBox").style.display = "block"; showAlert($("alert"), "Please verify " + u.email + " first. Check that inbox for the Firebase email."); return; } }
+  try { await f.auth.currentUser.getIdToken(true); } catch {}   // refresh token so "email verified" reaches the database rules
   $("gate").style.display = "none"; $("inbox").style.display = "grid";
   $("list").innerHTML = '<p class="empty">Loading...</p>';
   const g = await store();
