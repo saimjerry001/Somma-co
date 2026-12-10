@@ -106,6 +106,7 @@ else f.A.onAuthStateChanged(f.auth, async u => {
   if (!isAdmin(u)) { showAlert($("alert"), "This account (" + u.email + ") is not an admin."); return; }
   if (!u.emailVerified) { await u.reload(); if (!f.auth.currentUser.emailVerified) { $("verifyBox").style.display = "block"; showAlert($("alert"), "Please verify " + u.email + " first. Check that inbox for the Firebase email."); return; } }
   $("gate").style.display = "none"; $("inbox").style.display = "grid";
+  $("list").innerHTML = '<p class="empty">Loading...</p>';
   const g = await store();
   const q = g.S.query(g.S.collection(g.db, "chats"), g.S.orderBy("updatedAt", "desc"));
   g.S.onSnapshot(q, snap => {
@@ -118,7 +119,7 @@ else f.A.onAuthStateChanged(f.auth, async u => {
         <p>${c.lastFrom === "agent" ? "You: " : ""}${esc(c.lastMessage)}</p></button>`);
     });
     if (current && chats[current]) header(current);
-  }, e => showAlert($("alert"), "Could not load chats: " + (e.code || e.message)));
+  }, e => { $("list").innerHTML = '<p class="empty" style="color:#D92D20">Could not load chats (' + esc(e.code || e.message) + '). Check that the new Firestore Rules are published.</p>'; });
   $("list").addEventListener("click", e => { const b = e.target.closest(".item"); if (b) open(b.dataset.id); });
 });
 
