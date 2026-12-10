@@ -36,12 +36,12 @@
         <button class="btn btn-primary" id="payBtn" type="button">Continue to payment</button>
         <div class="paystep" id="paystep" style="display:none">
           <b>Complete your payment in the new tab</b>
-          <p>Pay <span id="psAmt"></span> by card on the secure Payoneer page. Please use the same email, <span id="psEmail"></span>, so we can match your payment.</p>
+          <p>Pay <span id="psAmt"></span>/month by card on the secure checkout page (powered by Gumroad). Please use the same email, <span id="psEmail"></span>, so we can match your payment.</p>
           <p>Didn't open? <a href="#" id="psOpen" target="_blank" rel="noopener">Open the payment page</a></p>
           <button class="btn btn-primary" id="paidBtn" type="button">I've completed payment</button>
         </div>
-        <div class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure card payment by Payoneer. Cancel anytime.</div>
-        <div class="cancel-box"><b>Cancel anytime</b>Your plan is monthly. Before each renewal we email you a payment link. There is no contract and your card is never charged automatically, so to cancel you simply don't renew. <a href="/refund-policy.html" style="color:var(--brand)">Refund policy</a></div>
+        <div class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure card payment, powered by Gumroad. Cancel anytime.</div>
+        <div class="cancel-box"><b>Cancel anytime</b>Your plan renews automatically every month. There is no contract: cancel any time from the link in your payment receipt email, and you won't be charged again. <a href="/refund-policy.html" style="color:var(--brand)">Refund policy</a></div>
       </div>
       <div class="access" id="access">
         <b>Already paid?</b>
@@ -89,9 +89,9 @@ else {
       choosePlan(user, plan).catch(() => {});
       return showAlert(alertEl, "Online payment opens soon. To activate your " + plan + " plan now, email " + CONFIG.supportEmail + " from " + (user.email || "your email") + ".", "ok");
     }
-    const win = window.open(url, "_blank", "noopener");   // open first so the browser doesn't block it
+    const win = window.open(url, "_blank");   // open first so the browser doesn't block it
+    if (win) { try { win.opener = null; } catch {} }
     choosePlan(user, plan).catch(() => {});
-    if (!win && !/payoneer/i.test(url)) { location.href = url; return; }
     document.getElementById("psAmt").textContent = "$" + PLANS[plan].price;
     document.getElementById("psEmail").textContent = user.email || "your account email";
     document.getElementById("psOpen").href = url;
