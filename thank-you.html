@@ -10,9 +10,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#155EEF">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="modulepreload" href="/assets/app.js">
 <link rel="stylesheet" href="/assets/app.css">
 </head>
 <body>
@@ -25,7 +25,8 @@
   <div class="steps">
     <div><b>1</b><span>Check your inbox for an email with your login details. If you don't see it, check your spam or promotions folder.</span></div>
     <div><b>2</b><span>Log in and set a new password for your GoHighLevel account.</span></div>
-    <div><b>3</b><span>Questions? Email <a href="mailto:hello@thesommaco.com" style="color:var(--brand);font-weight:600">hello@thesommaco.com</a> and we will help you get set up.</span></div>
+    <div><b>3</b><span>Your plan renews monthly and you can cancel at any time. No contract.</span></div>
+    <div><b>4</b><span>Questions? Email <a href="mailto:hello@thesommaco.com" style="color:var(--brand);font-weight:600">hello@thesommaco.com</a> and we will help you get set up.</span></div>
   </div>
   <div class="ty-btns">
     <a href="/" class="btn btn-secondary">Back to home</a>
@@ -35,8 +36,8 @@
 </div>
 <script type="module">
 import { currentUser } from "/assets/app.js";
-const u = await currentUser();
-if (u && u.email) document.getElementById("em").textContent = u.email;
+try { const u = await currentUser(); if (u && u.email) document.getElementById("em").textContent = u.email; } catch {}
 </script>
+<script src="/assets/chat.js" defer></script>
 </body>
 </html>

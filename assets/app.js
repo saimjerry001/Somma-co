@@ -31,14 +31,23 @@ export async function firebase() {
   if (!hasFirebase()) return null;
   if (fb) return fb;
   const base = `https://www.gstatic.com/firebasejs/${FB_VER}/`;
-  const [app, auth, store] = await Promise.all([
+  const [app, auth] = await Promise.all([
     import(base + "firebase-app.js"),
-    import(base + "firebase-auth.js"),
-    import(base + "firebase-firestore.js")
+    import(base + "firebase-auth.js")
   ]);
   const a = app.initializeApp(CONFIG.firebase);
-  fb = { auth: auth.getAuth(a), db: store.getFirestore(a), A: auth, S: store };
+  fb = { app: a, auth: auth.getAuth(a), A: auth, db: null, S: null };
   return fb;
+}
+
+/* Firestore (database) is loaded only when it is actually needed */
+async function store() {
+  const f = await firebase();
+  if (!f.S) {
+    f.S = await import(`https://www.gstatic.com/firebasejs/${FB_VER}/firebase-firestore.js`);
+    f.db = f.S.getFirestore(f.app);
+  }
+  return f;
 }
 
 /* ---------- Session helpers (used before Firebase is connected) ---------- */
@@ -102,7 +111,7 @@ async function saveProfile(user, data) {
 }
 
 async function writeProfile(user, data) {
-  const f = await firebase();
+  const f = await store();
   const ref = f.S.doc(f.db, "users", user.uid);
   const snap = await f.S.getDoc(ref);
   await f.S.setDoc(ref, {
@@ -123,14 +132,14 @@ export async function currentUser() {
   const user = await new Promise(r => { const off = f.A.onAuthStateChanged(f.auth, u => { off(); r(u); }); });
   if (!user) return null;
   let p = {};
-  try { const s = await f.S.getDoc(f.S.doc(f.db, "users", user.uid)); if (s.exists()) p = s.data(); } catch {}
+  try { const g = await store(); const s = await g.S.getDoc(g.S.doc(g.db, "users", user.uid)); if (s.exists()) p = s.data(); } catch {}
   const [dn1, ...dn2] = (user.displayName || "").split(" ");
   return { uid: user.uid, email: user.email, first: p.firstName || dn1 || "", last: p.lastName || dn2.join(" "), plan: p.plan || null };
 }
 
 export async function choosePlan(user, plan) {
-  const f = await firebase();
-  if (!f) { local.set({ ...local.get(), plan }); return; }
+  if (!hasFirebase()) { local.set({ ...local.get(), plan }); return; }
+  const f = await store();
   try { await f.S.setDoc(f.S.doc(f.db, "users", user.uid), { plan, checkoutStartedAt: f.S.serverTimestamp() }, { merge: true }); }
   catch (e) { console.warn("Plan not saved:", e && (e.code || e.message)); }
 }

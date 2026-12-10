@@ -10,10 +10,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#155EEF">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/inter.woff2) format("woff2")}
 :root{
   --ink:#101828; --ink-2:#344054; --muted:#475467; --soft-text:#667085;
   --line:#EAECF0; --bg-alt:#F9FAFB;
@@ -100,7 +99,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);border-
 .price{display:flex;align-items:baseline;gap:6px;margin-bottom:24px}
 .price b{font-size:48px;font-weight:600;letter-spacing:-.02em}
 .price span{color:var(--muted);font-size:16px}
-.plan .btn{width:100%;margin-bottom:28px}
+.plan .btn{width:100%}
+.plan .cancel{text-align:center;font-size:13px;color:var(--soft-text);margin:10px 0 24px}
 .plan h4{font-size:14px;font-weight:600;margin-bottom:16px}
 .plan ul{list-style:none;display:grid;gap:12px}
 .plan li{display:flex;gap:12px;font-size:15px;color:var(--muted)}
@@ -262,6 +262,7 @@ footer ul a:hover{color:var(--ink)}
         <p class="desc">Manage your contacts, pipeline and appointments in one place.</p>
         <div class="price"><b>$5</b><span>per month</span></div>
         <a href="/signup.html?plan=Basic" class="btn btn-secondary">Get started</a>
+        <p class="cancel">Cancel anytime. No contract.</p>
         <h4>Includes</h4>
         <ul>
           <li><svg width="20" height="20"><use href="#check"/></svg>CRM with unlimited contacts</li>
@@ -278,6 +279,7 @@ footer ul a:hover{color:var(--ink)}
         <p class="desc">Build funnels and websites, automate follow-up and accept payments.</p>
         <div class="price"><b>$15</b><span>per month</span></div>
         <a href="/signup.html?plan=Standard" class="btn btn-primary">Get started</a>
+        <p class="cancel">Cancel anytime. No contract.</p>
         <h4>Everything in Basic, plus</h4>
         <ul>
           <li><svg width="20" height="20"><use href="#check"/></svg>Funnel and website builder</li>
@@ -295,6 +297,7 @@ footer ul a:hover{color:var(--ink)}
         <p class="desc">Every tool in the platform, including AI and WhatsApp.</p>
         <div class="price"><b>$50</b><span>per month</span></div>
         <a href="/signup.html?plan=Premium" class="btn btn-secondary">Get started</a>
+        <p class="cancel">Cancel anytime. No contract.</p>
         <h4>Everything in Standard, plus</h4>
         <ul>
           <li><svg width="20" height="20"><use href="#check"/></svg>Voice AI and Conversation AI</li>
@@ -308,7 +311,7 @@ footer ul a:hover{color:var(--ink)}
         </ul>
       </div>
     </div>
-    <p class="note">Phone calls, text messages, email sending and AI are billed separately based on usage.</p>
+    <p class="note">All plans renew monthly and can be cancelled at any time. Phone calls, text messages, email sending and AI are billed separately based on usage.</p>
   </div>
 </section>
 
@@ -416,5 +419,6 @@ const menu=document.querySelector('.menu');
 document.querySelector('.burger').addEventListener('click',()=>menu.classList.toggle('open'));
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
 </script>
+<script src="/assets/chat.js" defer></script>
 </body>
 </html>

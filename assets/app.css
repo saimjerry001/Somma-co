@@ -1,3 +1,4 @@
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/inter.woff2) format("woff2")}
 :root{
   --ink:#101828; --ink-2:#344054; --muted:#475467; --soft-text:#667085;
   --line:#EAECF0; --border:#D0D5DD; --bg-alt:#F9FAFB;
@@ -114,3 +115,6 @@ svg{display:block}
   .user span{display:none}
 }
 @media(max-width:480px){.row2{grid-template-columns:1fr}.ty-btns{flex-direction:column}}
+
+.cancel-box{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
+.cancel-box b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
