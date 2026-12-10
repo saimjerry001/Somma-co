@@ -28,7 +28,7 @@
       <form id="form" novalidate>
         <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
-        <div class="line"><span></span><a href="#" id="forgot">Forgot password?</a></div>
+        <div class="line"><span></span><a href="/reset-password.html" id="forgot">Forgot password?</a></div>
         <button class="btn btn-primary" type="submit" id="submitBtn">Log in</button>
       </form>
       <p class="auth-foot">Don't have an account? <a href="/signup.html" id="signupLink">Sign up</a></p>
@@ -66,12 +66,10 @@ document.getElementById("form").addEventListener("submit", async e => {
 document.getElementById("googleBtn").addEventListener("click", async () => {
   try { await google(); next(); } catch (err) { showAlert(alertEl, errText(err)); }
 });
-document.getElementById("forgot").addEventListener("click", async e => {
+document.getElementById("forgot").addEventListener("click", e => {
   e.preventDefault();
   const email = document.getElementById("email").value.trim();
-  if (!email) return showAlert(alertEl, "Enter your email above, then click Forgot password.");
-  try { await resetPassword(email); showAlert(alertEl, "We sent a password reset link to " + email + ".", "ok"); }
-  catch (err) { showAlert(alertEl, errText(err)); }
+  location.href = "/reset-password.html" + (email ? "?email=" + encodeURIComponent(email) : "");
 });
 </script>
 <script type="module" src="/assets/chat.js"></script>

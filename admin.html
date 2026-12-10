@@ -72,7 +72,7 @@ body{background:var(--bg-alt)}
     <div class="field"><label for="aPass">Password</label><input id="aPass" type="password" autocomplete="current-password" minlength="8"></div>
     <button class="btn btn-primary" type="submit" id="aLogin">Log in</button>
   </form>
-  <p style="font-size:14px;margin-top:16px"><a href="#" id="aForgot" style="color:var(--brand);font-weight:600">Forgot password?</a> · First time? <a href="#" id="aCreate" style="color:var(--brand);font-weight:600">Create the admin account</a></p>
+  <p style="font-size:14px;margin-top:16px"><a href="/reset-password.html?from=admin&email=support%40thesommaco.com" id="aForgot" style="color:var(--brand);font-weight:600">Forgot password?</a> · First time? <a href="#" id="aCreate" style="color:var(--brand);font-weight:600">Create the admin account</a></p>
   <p style="font-size:14px;margin-top:8px;display:none" id="verifyBox">Email not verified yet. Open the link we sent to your inbox, then log in again. <a href="#" id="aResend" style="color:var(--brand);font-weight:600">Resend email</a></p>
   <div class="divider">or</div>
   <button class="btn btn-secondary" id="googleBtn" type="button">Log in with Google</button>
@@ -116,13 +116,7 @@ $("aCreate").addEventListener("click", async e => {
   try { await adminCreate(em, pw); showAlert($("alert"), "Account created. We sent a verification link to " + em + ". Open it, then come back and log in.", "ok"); }
   catch (err) { showAlert($("alert"), errText(err)); }
 });
-$("aForgot").addEventListener("click", async e => {
-  e.preventDefault();
-  const em = $("aEmail").value.trim();
-  if (!em) return showAlert($("alert"), "Enter your email first.");
-  try { await sendReset(em); showAlert($("alert"), "Password reset link sent to " + em + ". Check the inbox (and spam).", "ok"); }
-  catch (err) { showAlert($("alert"), errText(err)); }
-});
+
 $("aResend").addEventListener("click", async e => { e.preventDefault(); try { await resendVerification(); showAlert($("alert"), "Verification email sent again.", "ok"); } catch (err) { showAlert($("alert"), errText(err)); } });
 
 const f = await firebase();
