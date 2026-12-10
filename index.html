@@ -369,6 +369,77 @@ footer a:hover{color:#fff}
 @media(max-width:640px){.offer-list{grid-template-columns:1fr}.offer-right,.offer-left{padding:28px 22px}}
 .plans.three{grid-template-columns:repeat(3,1fr);max-width:1080px;margin-left:auto;margin-right:auto}
 @media(max-width:1000px){.plans.three{grid-template-columns:1fr;max-width:520px}}
+
+/* Trust strip */
+.tstrip{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tstrip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:26px;padding-bottom:26px}
+.ti{display:flex;align-items:center;gap:12px}
+.ti b{display:block;font-size:15px}
+.ti small{color:var(--muted);font-size:13px}
+.tic{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:19px;font-weight:800;flex:none}
+/* Split / real GHL */
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+.hl-blue{color:var(--brand)}
+.split .lead{margin:16px 0 26px}
+.checks{list-style:none;display:grid;gap:16px}
+.checks li{display:block;position:relative;padding-left:40px;color:var(--muted);font-size:16px}
+.checks li b{color:var(--ink)}
+.checks li::before{content:"";position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat}
+.acct{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 40px 80px -40px rgba(15,27,61,.45);padding:28px;position:relative}
+.acct::before{content:"";position:absolute;inset:-14px -14px auto auto;width:120px;height:120px;border-radius:50%;background:var(--gold);opacity:.25;z-index:-1}
+.acct-head{display:flex;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.acct-head b{display:block}
+.acct-head small{color:var(--muted);font-size:13px}
+.logo-mark.sm{width:40px;height:40px;flex:none}
+.live{margin-left:auto;background:var(--green-soft);color:var(--green);font-weight:800;font-size:12px;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.acct-row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.acct-row span{color:var(--muted)}
+.acct-foot{margin-top:16px;background:var(--brand-soft);color:var(--brand-dark);border-radius:12px;padding:12px 14px;font-weight:700;font-size:14px}
+/* Steps timeline */
+.steps-sec{background:var(--soft)}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px;position:relative}
+.tl::before{content:"";position:absolute;top:30px;left:12%;right:12%;height:3px;background:repeating-linear-gradient(90deg,var(--brand) 0 10px,transparent 10px 18px);opacity:.35}
+.tl-step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 24px;text-align:center;position:relative}
+.tl-n{width:60px;height:60px;border-radius:50%;background:var(--brand);color:#fff;font-size:22px;font-weight:800;display:grid;place-items:center;margin:-60px auto 16px;border:6px solid var(--soft);box-shadow:0 10px 20px -8px rgba(26,107,255,.6)}
+.tl-step:last-child .tl-n{background:var(--green)}
+.tl-step h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.tl-step p{color:var(--muted);font-size:15px}
+.tl{padding-top:30px}
+/* Who */
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:48px}
+.who-card{border:1px solid var(--line);border-radius:22px;padding:30px;background:linear-gradient(180deg,#fff,var(--soft));transition:.25s}
+.who-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--brand)}
+.who-ic{font-size:34px;margin-bottom:14px}
+.who-card h3{font-size:19px;font-weight:800;margin-bottom:8px}
+.who-card p{color:var(--muted);font-size:15px}
+/* Promise */
+.promise-sec{background:var(--ink);color:#fff}
+.promise-sec .lead{color:#B9C3DE}
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.pr{background:#182752;border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:30px;transition:.25s}
+.pr:hover{border-color:var(--gold);transform:translateY(-4px)}
+.pr-ic{width:52px;height:52px;border-radius:14px;background:rgba(255,194,26,.14);display:grid;place-items:center;font-size:24px;margin-bottom:16px}
+.pr h3{font-size:20px;font-weight:800;margin-bottom:8px}
+.pr p{color:#B9C3DE;font-size:15px}
+/* Founder */
+.founder{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:linear-gradient(135deg,var(--brand-soft),#FFF8E1);border-radius:32px;padding:52px 56px;max-width:1000px;margin:0 auto}
+.f-avatar{width:120px;height:120px;border-radius:50%;background:var(--brand);color:#fff;font-size:40px;font-weight:800;display:grid;place-items:center;border:6px solid #fff;box-shadow:var(--shadow)}
+.f-quote{font-size:clamp(18px,2vw,22px);font-weight:600;line-height:1.6;color:var(--ink-2);margin:6px 0 18px}
+.f-name b{display:block;font-size:17px}
+.f-name span{color:var(--muted);font-size:14px}
+.final-trust{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:20px;position:relative;font-weight:700;font-size:14px;opacity:.9}
+@media(max-width:1000px){
+  .tstrip .wrap{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr;gap:40px}
+  .tl{grid-template-columns:1fr 1fr;row-gap:56px}.tl::before{display:none}
+  .who{grid-template-columns:1fr 1fr}
+  .promise{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .tstrip .wrap,.tl,.who,.promise{grid-template-columns:1fr}
+  .founder{grid-template-columns:1fr;text-align:center;padding:36px 24px}
+  .f-avatar{margin:0 auto}
+}
 </style>
 </head>
 <body>
@@ -494,13 +565,56 @@ footer a:hover{color:#fff}
   </div>
   <div class="wrap">
     <p class="compare-foot" style="max-width:820px;margin:26px auto 0"><b>Usage-based costs:</b> like any GoHighLevel account, phone minutes, text messages, emails and AI usage are billed separately at pay-as-you-go rates.</p>
-    <div class="ghl-strip">
-      <div class="ghl-card"><small>GoHighLevel Starter</small><b>$97</b><span>per month, direct</span></div>
-      <div class="ghl-card"><small>GoHighLevel Unlimited</small><b>$297</b><span>per month, direct</span></div>
-      <div class="ghl-card"><small>GoHighLevel Agency Pro</small><b>$497</b><span>per month, direct</span></div>
-      <div class="ghl-card us"><small>Through Somma</small><b>from $5</b><span>per month, set up for you</span></div>
+    
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="tstrip"><div class="wrap">
+  <div class="ti"><span class="tic">🔒</span><div><b>Secure card checkout</b><small>Visa · Mastercard · Amex</small></div></div>
+  <div class="ti"><span class="tic">✓</span><div><b>Real GoHighLevel</b><small>Not a clone or a copy</small></div></div>
+  <div class="ti"><span class="tic">↺</span><div><b>Cancel anytime</b><small>No contracts, ever</small></div></div>
+  <div class="ti"><span class="tic">⤓</span><div><b>Your data is yours</b><small>Export your contacts anytime</small></div></div>
+</div></div>
+
+<!-- REAL GHL -->
+<section class="section" id="how">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">The real thing</span>
+      <h2>Real GoHighLevel. <span class="hl-blue">Not a copy.</span></h2>
+      <p class="lead">Many "cheap CRM" offers are clones that look similar and break when you need them. Somma is different: every customer gets a genuine account on the official GoHighLevel platform — the same software trusted by marketing agencies and local businesses around the world.</p>
+      <ul class="checks">
+        <li><b>Same dashboard, same tools.</b> Funnels, CRM, automations and AI work exactly as they do on GoHighLevel.</li>
+        <li><b>Same updates.</b> New GoHighLevel features appear in your account automatically.</li>
+        <li><b>Same mobile app.</b> Manage leads and conversations from your phone.</li>
+      </ul>
     </div>
-    <p class="compare-foot">GoHighLevel prices are its published monthly list prices as of December 2026. Agency-level features (unlimited sub-accounts, SaaS Mode, white-label reselling) belong to GoHighLevel's agency plans and are not part of a Somma account.</p>
+    <div class="acct">
+      <div class="acct-head"><div class="logo-mark sm"><span>S</span></div><div><b>Your Somma account</b><small>Powered by the GoHighLevel platform</small></div><span class="live">● Active</span></div>
+      <div class="acct-row"><span>Plan</span><b>Standard — $15/mo</b></div>
+      <div class="acct-row"><span>Login</span><b>Sent to your email</b></div>
+      <div class="acct-row"><span>Contacts</span><b>Unlimited</b></div>
+      <div class="acct-row"><span>Funnels & websites</span><b>Included</b></div>
+      <div class="acct-row"><span>Automations</span><b>Included</b></div>
+      <div class="acct-row"><span>Contract</span><b>None — cancel anytime</b></div>
+      <div class="acct-foot">Upgrade to Premium anytime — your data stays put.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="section steps-sec">
+  <div class="wrap center">
+    <span class="eyebrow">Simple from day one</span>
+    <h2>What happens after you sign up</h2>
+    <p class="lead">No sales calls, no waiting weeks. Here is exactly what to expect.</p>
+  </div>
+  <div class="wrap tl">
+    <div class="tl-step"><div class="tl-n">1</div><h3>Choose your plan</h3><p>Pick Basic, Standard or Premium and pay securely by card.</p></div>
+    <div class="tl-step"><div class="tl-n">2</div><h3>Get your login</h3><p>Your GoHighLevel account is created and the login details arrive in your inbox.</p></div>
+    <div class="tl-step"><div class="tl-n">3</div><h3>Set up with our help</h3><p>Import contacts, connect your phone, email and socials — we guide you through it.</p></div>
+    <div class="tl-step"><div class="tl-n">✓</div><h3>Start growing</h3><p>Launch your first funnel and automations and start capturing leads.</p></div>
   </div>
 </section>
 
@@ -512,27 +626,12 @@ footer a:hover{color:#fff}
   <div><b>$5</b><span>starting monthly price</span></div>
 </div></div>
 
-<!-- MISSION -->
-<section class="section" id="how">
-  <div class="wrap mission">
-    <span class="eyebrow">What is Somma?</span>
-    <p>Somma is an independent GoHighLevel reseller. <mark>We give your business its own account on the GoHighLevel platform</mark> — the same dashboard and the same tools — then help you set it up and keep it running, for simple monthly plans starting at $5.</p>
-  </div>
-  <div class="wrap">
-    <div class="pillars">
-      <div class="pillar"><span class="num">01</span><h3>Sign up</h3><p>Pick Basic, Standard or Premium and pay by card. It takes about two minutes.</p></div>
-      <div class="pillar"><span class="num">02</span><h3>Get your login</h3><p>We create your GoHighLevel account and email your login details to you.</p></div>
-      <div class="pillar"><span class="num">03</span><h3>We help you set up</h3><p>Import contacts, connect your phone, email and social accounts, and launch your first funnel with our help.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- LIFECYCLE TABS -->
-<section class="section" id="platform" style="padding-top:0">
+<section class="section" id="platform">
   <div class="wrap center">
-    <span class="eyebrow">Every GoHighLevel feature</span>
-    <h2>Everything your business needs, at every stage</h2>
-    <p class="lead">Your account includes the full GoHighLevel toolset for capturing, nurturing and closing leads — and keeping customers coming back.</p>
+    <span class="eyebrow">Everything inside</span>
+    <h2>One account. Your whole business.</h2>
+    <p class="lead">Capture leads, follow up automatically, close the sale and keep customers coming back — all from one dashboard.</p>
     <div class="tabs" role="tablist">
       <button class="tab active" data-tab="0"><i>1</i>Capture</button>
       <button class="tab" data-tab="1"><i>2</i>Nurture</button>
@@ -543,11 +642,7 @@ footer a:hover{color:#fff}
   </div>
   <div class="wrap">
     <div class="panel active">
-      <div>
-        <h3>Capture every lead</h3>
-        <p>Turn ads, calls, chats and website visitors into contacts in your CRM — automatically, around the clock.</p>
-        <button class="btn btn-primary js-trial">Get Your Account</button>
-      </div>
+      <div><h3>Capture every lead</h3><p>Turn ads, calls, chats and website visitors into contacts in your CRM — automatically, around the clock.</p><a href="#pricing" class="btn btn-primary">See plans</a></div>
       <div class="chips">
         <div class="chip">CRM & contact management</div><div class="chip">Voice AI agents</div>
         <div class="chip">Forms & surveys</div><div class="chip">Websites & funnels</div>
@@ -558,11 +653,7 @@ footer a:hover{color:#fff}
       </div>
     </div>
     <div class="panel">
-      <div>
-        <h3>Nurture with AI & automation</h3>
-        <p>Reply instantly on every channel and follow up automatically until the lead is ready to buy.</p>
-        <button class="btn btn-primary js-trial">Get Your Account</button>
-      </div>
+      <div><h3>Nurture with AI & automation</h3><p>Reply instantly on every channel and follow up automatically until the lead is ready to buy.</p><a href="#pricing" class="btn btn-primary">See plans</a></div>
       <div class="chips">
         <div class="chip">Conversation AI</div><div class="chip">Unified inbox</div>
         <div class="chip">SMS & email</div><div class="chip">WhatsApp & Messenger</div>
@@ -573,11 +664,7 @@ footer a:hover{color:#fff}
       </div>
     </div>
     <div class="panel">
-      <div>
-        <h3>Close deals & get paid</h3>
-        <p>Send proposals, take payments and sell products, courses and upsells — without leaving your account.</p>
-        <button class="btn btn-primary js-trial">Get Your Account</button>
-      </div>
+      <div><h3>Close deals & get paid</h3><p>Send proposals, take payments and sell products, courses and upsells — without leaving your account.</p><a href="#pricing" class="btn btn-primary">See plans</a></div>
       <div class="chips">
         <div class="chip">Lead scoring</div><div class="chip">Proposals & contracts</div>
         <div class="chip">Invoicing</div><div class="chip">Online payments</div>
@@ -588,11 +675,7 @@ footer a:hover{color:#fff}
       </div>
     </div>
     <div class="panel">
-      <div>
-        <h3>Turn customers into fans</h3>
-        <p>Collect more 5-star reviews, reward referrals and build a community around your brand.</p>
-        <button class="btn btn-primary js-trial">Get Your Account</button>
-      </div>
+      <div><h3>Turn customers into fans</h3><p>Collect more 5-star reviews, reward referrals and build a community around your brand.</p><a href="#pricing" class="btn btn-primary">See plans</a></div>
       <div class="chips">
         <div class="chip">Reputation management</div><div class="chip">Automated review requests</div>
         <div class="chip">AI review replies</div><div class="chip">Review website widgets</div>
@@ -601,11 +684,7 @@ footer a:hover{color:#fff}
       </div>
     </div>
     <div class="panel">
-      <div>
-        <h3>Bring past customers back</h3>
-        <p>Re-engage your existing list with targeted campaigns that run themselves all year long.</p>
-        <button class="btn btn-primary js-trial">Get Your Account</button>
-      </div>
+      <div><h3>Bring past customers back</h3><p>Re-engage your existing list with targeted campaigns that run themselves all year long.</p><a href="#pricing" class="btn btn-primary">See plans</a></div>
       <div class="chips">
         <div class="chip">Email broadcasts</div><div class="chip">SMS broadcasts</div>
         <div class="chip">WhatsApp campaigns</div><div class="chip">Messenger campaigns</div>
@@ -617,41 +696,72 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<!-- HIGHLIGHTS -->
-<section class="section" style="padding-top:0">
+<!-- WHO IT'S FOR -->
+<section class="section who-sec">
   <div class="wrap center">
-    <span class="eyebrow">Why get it through Somma</span>
-    <h2>The same platform, with a team behind you</h2>
+    <span class="eyebrow">Built for you</span>
+    <h2>Made for businesses that want to grow</h2>
   </div>
-  <div class="wrap hl-grid">
-    <div class="hl"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>Plans from $5</h3><p>Start small with Basic and move up to Standard or Premium whenever your business needs more.</p></div>
-    <div class="hl"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg></div><h3>Setup help included</h3><p>We help you import contacts, connect your channels and launch your first funnel and automations.</p></div>
-    <div class="hl"><div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3>Run it from anywhere</h3><p>Use your account on desktop or the mobile app to reply to leads, manage deals and take payments.</p></div>
+  <div class="wrap who">
+    <div class="who-card"><div class="who-ic">🏪</div><h3>Local businesses</h3><p>Salons, clinics, dentists, gyms, roofers and restaurants — fill your calendar and collect 5-star reviews on autopilot.</p></div>
+    <div class="who-card"><div class="who-ic">📈</div><h3>Marketing agencies</h3><p>Build funnels, run campaigns and manage leads for your clients with professional tools at a fraction of the cost.</p></div>
+    <div class="who-card"><div class="who-ic">🎓</div><h3>Coaches & consultants</h3><p>Sell programs with funnels, host courses and memberships, and book discovery calls automatically.</p></div>
+    <div class="who-card"><div class="who-ic">🛍️</div><h3>Online sellers</h3><p>Move beyond Instagram DMs: capture every buyer, follow up by WhatsApp and SMS, and take payments online.</p></div>
   </div>
 </section>
 
-<!-- EASIER -->
-<section class="section" style="padding-top:0">
-  <div class="wrap easier">
-    <div>
-      <span class="eyebrow">Built to make things easier</span>
-      <h2>From sign-up to first lead in a day</h2>
-      <ul>
-        <li>Your account is created and your login emailed to you</li>
-        <li>Start from proven funnel & workflow templates</li>
-        <li>Connect your phone number, email and social accounts</li>
-        <li>Get guided setup help from the Somma team</li>
-      </ul>
-      <a href="#pricing" class="btn btn-yellow btn-lg">See plans — from $5/mo</a>
+<!-- PROMISE -->
+<section class="section promise-sec">
+  <div class="wrap center">
+    <span class="eyebrow" style="color:var(--gold)">Our promise</span>
+    <h2>Why businesses trust Somma</h2>
+    <p class="lead">We keep things simple, honest and on your side.</p>
+  </div>
+  <div class="wrap promise">
+    <div class="pr"><div class="pr-ic">📄</div><h3>No contracts</h3><p>Pay month to month. Stay because it works for you, not because you're locked in.</p></div>
+    <div class="pr"><div class="pr-ic">💬</div><h3>Real people, real help</h3><p>Questions go to real people on our team by email — not to a bot or an endless ticket queue.</p></div>
+    <div class="pr"><div class="pr-ic">🧾</div><h3>Clear pricing</h3><p>Your plan price is your plan price. Calls, texts and AI are pay-as-you-go, shown before you use them.</p></div>
+    <div class="pr"><div class="pr-ic">🔐</div><h3>Secure payments</h3><p>Card payments are processed by a trusted payment provider. We never see or store your full card number.</p></div>
+    <div class="pr"><div class="pr-ic">📦</div><h3>Your data stays yours</h3><p>Export your contacts and data whenever you want. If you leave, your information leaves with you.</p></div>
+    <div class="pr"><div class="pr-ic">⬆️</div><h3>Grow at your pace</h3><p>Start with Basic and upgrade anytime. Your contacts, funnels and automations stay in the same account.</p></div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="section">
+  <div class="wrap">
+    <div class="founder">
+      <div class="f-avatar">NH</div>
+      <div>
+        <span class="eyebrow">A note from our founder</span>
+        <p class="f-quote">"I've worked in digital marketing for years and watched small businesses pay hundreds of dollars a month for tools they barely had time to learn. I started Somma so any business can get the full power of GoHighLevel at a price that makes sense — with a real person to help them set it up."</p>
+        <div class="f-name"><b>Nasir Haider</b><span>Founder, Somma</span></div>
+      </div>
     </div>
-    <div class="easier-visual">
-      <div class="flow"><div class="n">1</div><div>Lead fills in your form<small>Contact created & tagged</small></div></div>
-      <div class="flow-line"></div>
-      <div class="flow"><div class="n">2</div><div>AI replies by SMS in seconds<small>Qualifies & answers questions</small></div></div>
-      <div class="flow-line"></div>
-      <div class="flow"><div class="n">3</div><div>Appointment booked<small>Reminders sent automatically</small></div></div>
-      <div class="flow-line"></div>
-      <div class="flow"><div class="n" style="background:var(--green)">$</div><div>Invoice paid & review requested<small>Deal moved to "Won"</small></div></div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="section" id="compare" style="padding-top:0">
+  <div class="wrap center">
+    <span class="eyebrow">Compare</span>
+    <h2>Replace your whole tool stack</h2>
+    <p class="lead">Stop paying for six different apps that don't talk to each other.</p>
+  </div>
+  <div class="wrap">
+    <div class="compare">
+      <table>
+        <thead><tr><th>What you need</th><th>Separate tools</th><th class="us">Somma</th></tr></thead>
+        <tbody>
+          <tr><td>CRM & pipelines</td><td>One more subscription</td><td class="us">✓ Included</td></tr>
+          <tr><td>Funnels & websites</td><td>One more subscription</td><td class="us">✓ Included</td></tr>
+          <tr><td>Email & SMS marketing</td><td>Two more subscriptions</td><td class="us">✓ Included</td></tr>
+          <tr><td>Booking calendars</td><td>One more subscription</td><td class="us">✓ Included</td></tr>
+          <tr><td>Reviews & reputation</td><td>One more subscription</td><td class="us">✓ Included</td></tr>
+          <tr><td>Everything connected</td><td>✗ Copy-paste between apps</td><td class="us">✓ One dashboard</td></tr>
+          <tr><td>Monthly price</td><td>Adds up fast</td><td class="us">From $5</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
@@ -667,46 +777,22 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<!-- COMPARE -->
-<section class="section" id="compare">
-  <div class="wrap center">
-    <span class="eyebrow">Compare</span>
-    <h2>Replace your whole tool stack</h2>
-    <p class="lead">One GoHighLevel account replaces your CRM, funnel builder, email tool, SMS app, scheduler and review tool.</p>
-  </div>
-  <div class="wrap">
-    <div class="compare">
-      <table>
-        <thead><tr><th>What you need</th><th>Separate tools</th><th class="us">Somma</th></tr></thead>
-        <tbody>
-          <tr><td>CRM & pipelines</td><td>Separate subscription</td><td class="us">✓ Included</td></tr>
-          <tr><td>Funnels & websites</td><td>Separate subscription</td><td class="us">✓ Included</td></tr>
-          <tr><td>Email & SMS marketing</td><td>Separate subscriptions</td><td class="us">✓ Included</td></tr>
-          <tr><td>Booking calendars</td><td>Separate subscription</td><td class="us">✓ Included</td></tr>
-          <tr><td>Reviews & reputation</td><td>Separate subscription</td><td class="us">✓ Included</td></tr>
-          <tr><td>Courses & memberships</td><td>Separate subscription</td><td class="us">✓ Included</td></tr>
-          <tr><td>Monthly price</td><td>Adds up fast</td><td class="us">From $5</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
 <!-- FAQ -->
-<section class="section" id="faq" style="padding-top:0">
+<section class="section" id="faq">
   <div class="wrap center">
     <span class="eyebrow">FAQ</span>
-    <h2>Frequently asked questions</h2>
+    <h2>Questions? We've got answers.</h2>
   </div>
   <div class="wrap faq">
-    <details open><summary>Is this really GoHighLevel?</summary><p>Yes. Your account runs on the GoHighLevel platform, with the same dashboard and tools. Somma is an independent reseller — we are not GoHighLevel itself and are not affiliated with or endorsed by HighLevel, Inc.</p></details>
+    <details open><summary>Is this really GoHighLevel?</summary><p>Yes. Your account runs on the official GoHighLevel platform, with the same dashboard, tools and updates. Somma is an independent reseller — we are not GoHighLevel itself and are not affiliated with or endorsed by HighLevel, Inc.</p></details>
+    <details><summary>Who is Somma?</summary><p>Somma is a small team of digital marketers led by founder Nasir Haider. We provide GoHighLevel accounts to businesses at affordable prices and help them get set up.</p></details>
     <details><summary>What is the difference between Basic, Standard and Premium?</summary><p>All three are real GoHighLevel accounts. Basic ($5) covers CRM, pipelines, calendars, forms and your SMS & email inbox. Standard ($15) adds funnels, websites, email marketing, automation, payments and reviews. Premium ($50) adds Voice AI, Conversation AI, WhatsApp, courses & memberships and every advanced tool.</p></details>
-    <details><summary>Can I upgrade later?</summary><p>Yes. You can move from Basic to Standard or Premium at any time, and your contacts and data stay in the same account.</p></details>
-    <details><summary>Do I get agency features like unlimited sub-accounts or SaaS Mode?</summary><p>No. A Somma account is a full business account. Agency-level tools for managing and reselling many client accounts are part of GoHighLevel's own agency plans.</p></details>
-    <details><summary>How do I log in after signing up?</summary><p>Once your payment is confirmed, we create your account and email your login link and details. You can then log in from our Login page or the mobile app.</p></details>
+    <details><summary>How fast do I get my login?</summary><p>After your payment is confirmed, your account is created and the login details are sent to the email you signed up with.</p></details>
+    <details><summary>Is my payment secure?</summary><p>Yes. Payments are handled by a trusted card payment provider over an encrypted connection. Somma never sees or stores your full card number.</p></details>
+    <details><summary>Can I upgrade, downgrade or cancel?</summary><p>Anytime. There are no contracts. Your contacts and data stay in the same account when you change plans, and you can export them whenever you like.</p></details>
     <details><summary>Are there any other costs?</summary><p>Phone minutes, text messages, emails and AI usage are pay-as-you-go, as with any GoHighLevel account. There are no other hidden fees.</p></details>
-    <details><summary>Is there a contract?</summary><p>No. Billing is month-to-month and you can cancel anytime.</p></details>
-    <details><summary>Do I need technical skills?</summary><p>No. The platform uses drag-and-drop builders and templates, and our team helps you get set up.</p></details>
+    <details><summary>Do I get agency features like unlimited sub-accounts or SaaS Mode?</summary><p>No. A Somma account is a full business account. Agency-level tools for managing and reselling many client accounts are part of GoHighLevel's own agency plans.</p></details>
+    <details><summary>Do I need technical skills?</summary><p>No. The platform uses drag-and-drop builders and ready-made templates, and our team helps you get started.</p></details>
   </div>
 </section>
 
@@ -714,10 +800,10 @@ footer a:hover{color:#fff}
 <section class="final">
   <div class="wrap">
     <div class="final-box">
-      <h2>Get your GoHighLevel account today</h2>
-      <p>Plans from just $5 a month, with setup help included.</p>
+      <h2>Your GoHighLevel account is one click away</h2>
+      <p>Real GoHighLevel. Plans from $5 a month. Setup help included.</p>
       <a href="#pricing" class="btn btn-yellow btn-lg">Choose your plan →</a>
-      <small>No contracts · Cancel anytime</small>
+      <div class="final-trust"><span>🔒 Secure checkout</span><span>↺ Cancel anytime</span><span>✓ No contracts</span></div>
     </div>
   </div>
 </section>
