@@ -51,7 +51,8 @@
   </aside>
 </main>
 <script type="module">
-import { PLANS, cleanPlan, qs, signUp, google, errText, showAlert, busy } from "/assets/app.js";
+import { PLANS, cleanPlan, qs, signUp, google, preload, errText, showAlert, busy } from "/assets/app.js";
+preload();
 const plan = cleanPlan(qs("plan"));
 document.getElementById("planName").textContent = plan;
 document.getElementById("planPrice").textContent = PLANS[plan].price;

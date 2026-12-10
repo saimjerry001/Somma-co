@@ -67,9 +67,18 @@ export async function logIn(email, password) {
   await f.A.signInWithEmailAndPassword(f.auth, email, password);
 }
 
-export async function google(plan) {
-  const f = await firebase();
-  if (!f) throw new Error("not-configured");
+/* Load Firebase as soon as the page opens, so the Google window opens
+   directly from the click (browsers block pop-ups opened after a delay). */
+export function preload() { firebase().catch(() => {}); }
+
+export function google(plan) {
+  if (!hasFirebase()) return Promise.reject(new Error("not-configured"));
+  if (fb) return googleNow(plan);            // opens the window immediately
+  return firebase().then(() => googleNow(plan));
+}
+
+async function googleNow(plan) {
+  const f = fb;
   const res = await f.A.signInWithPopup(f.auth, new f.A.GoogleAuthProvider());
   const [first, ...rest] = (res.user.displayName || "").split(" ");
   await saveProfile(res.user, { firstName: first || "", lastName: rest.join(" "), ...(plan ? { plan } : {}) });

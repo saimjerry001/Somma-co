@@ -47,7 +47,8 @@
   </aside>
 </main>
 <script type="module">
-import { qs, logIn, google, resetPassword, errText, showAlert, busy } from "/assets/app.js";
+import { qs, logIn, google, preload, resetPassword, errText, showAlert, busy } from "/assets/app.js";
+preload();
 const plan = qs("plan");
 if (plan) document.getElementById("signupLink").href = "/signup.html?plan=" + encodeURIComponent(plan);
 const alertEl = document.getElementById("alert");
