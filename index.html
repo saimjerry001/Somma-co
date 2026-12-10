@@ -190,8 +190,8 @@ footer ul a:hover{color:var(--ink)}
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-r">
-      <a href="#" class="login js-login">Log in</a>
-      <a href="#pricing" class="btn btn-primary">Get started</a>
+      <a href="/login.html" class="login">Log in</a>
+      <a href="/signup.html" class="btn btn-primary">Get started</a>
       <button class="burger" aria-label="Open menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
   </nav>
@@ -256,7 +256,7 @@ footer ul a:hover{color:var(--ink)}
         <div class="plan-top"><h3>Basic</h3></div>
         <p class="desc">Manage your contacts, pipeline and appointments in one place.</p>
         <div class="price"><b>$5</b><span>per month</span></div>
-        <a href="#" class="btn btn-secondary js-plan" data-plan="Basic">Get started</a>
+        <a href="/signup.html?plan=Basic" class="btn btn-secondary">Get started</a>
         <h4>Includes</h4>
         <ul>
           <li><svg width="20" height="20"><use href="#check"/></svg>CRM with unlimited contacts</li>
@@ -272,7 +272,7 @@ footer ul a:hover{color:var(--ink)}
         <div class="plan-top"><h3>Standard</h3><span class="tag">Most popular</span></div>
         <p class="desc">Build funnels and websites, automate follow-up and accept payments.</p>
         <div class="price"><b>$15</b><span>per month</span></div>
-        <a href="#" class="btn btn-primary js-plan" data-plan="Standard">Get started</a>
+        <a href="/signup.html?plan=Standard" class="btn btn-primary">Get started</a>
         <h4>Everything in Basic, plus</h4>
         <ul>
           <li><svg width="20" height="20"><use href="#check"/></svg>Funnel and website builder</li>
@@ -289,7 +289,7 @@ footer ul a:hover{color:var(--ink)}
         <div class="plan-top"><h3>Premium</h3></div>
         <p class="desc">Every tool in the platform, including AI and WhatsApp.</p>
         <div class="price"><b>$50</b><span>per month</span></div>
-        <a href="#" class="btn btn-secondary js-plan" data-plan="Premium">Get started</a>
+        <a href="/signup.html?plan=Premium" class="btn btn-secondary">Get started</a>
         <h4>Everything in Standard, plus</h4>
         <ul>
           <li><svg width="20" height="20"><use href="#check"/></svg>Voice AI and Conversation AI</li>
@@ -396,7 +396,7 @@ footer ul a:hover{color:var(--ink)}
     <div class="fcols">
       <div><a href="#" class="brand"><span class="mark">S</span>Somma</a><p>GoHighLevel accounts for small businesses, with affordable monthly plans.</p></div>
       <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h4>Account</h4><ul><li><a href="#" class="js-login">Log in</a></li><li><a href="#pricing">Get started</a></li></ul></div>
+      <div><h4>Account</h4><ul><li><a href="/login.html">Log in</a></li><li><a href="/signup.html">Sign up</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="mailto:hello@thesommaco.com">hello@thesommaco.com</a></li></ul></div>
     </div>
     <div class="fbottom">
@@ -407,17 +407,6 @@ footer ul a:hover{color:var(--ink)}
 </footer>
 
 <script>
-/* Paste links here when ready */
-const CHECKOUT_LINKS = { Basic: "", Standard: "", Premium: "" };
-const LOGIN_LINK = "";
-
-document.querySelectorAll('.js-plan').forEach(a=>{
-  const url=CHECKOUT_LINKS[a.dataset.plan];
-  a.href = url || ('mailto:hello@thesommaco.com?subject=' + encodeURIComponent(a.dataset.plan + ' plan'));
-});
-document.querySelectorAll('.js-login').forEach(a=>{
-  a.href = LOGIN_LINK || ('mailto:hello@thesommaco.com?subject=' + encodeURIComponent('Login help'));
-});
 const menu=document.querySelector('.menu');
 document.querySelector('.burger').addEventListener('click',()=>menu.classList.toggle('open'));
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));

@@ -1,0 +1,156 @@
+/* ================== SETTINGS — fill these in ================== */
+export const CONFIG = {
+  // Firebase project settings (Firebase console > Project settings > Your apps > Web app)
+  firebase: {
+    apiKey: "",
+    authDomain: "",
+    projectId: "",
+    appId: ""
+  },
+  // Card payment link for each plan (Stripe Payment Link or GoHighLevel checkout)
+  checkout: { Basic: "", Standard: "", Premium: "" },
+  // GoHighLevel white-label login, e.g. https://app.thesommaco.com
+  ghlLogin: "",
+  supportEmail: "hello@thesommaco.com"
+};
+/* ============================================================== */
+
+export const PLANS = {
+  Basic:    { price: 5,  desc: "CRM, pipelines, calendar, forms and SMS & email inbox." },
+  Standard: { price: 15, desc: "Adds funnels, websites, email marketing, automation and payments." },
+  Premium:  { price: 50, desc: "Every tool, including Voice AI, Conversation AI, WhatsApp and courses." }
+};
+
+const FB_VER = "10.12.2";
+const hasFirebase = () => !!CONFIG.firebase.apiKey;
+let fb = null;
+
+export async function firebase() {
+  if (!hasFirebase()) return null;
+  if (fb) return fb;
+  const base = `https://www.gstatic.com/firebasejs/${FB_VER}/`;
+  const [app, auth, store] = await Promise.all([
+    import(base + "firebase-app.js"),
+    import(base + "firebase-auth.js"),
+    import(base + "firebase-firestore.js")
+  ]);
+  const a = app.initializeApp(CONFIG.firebase);
+  fb = { auth: auth.getAuth(a), db: store.getFirestore(a), A: auth, S: store };
+  return fb;
+}
+
+/* ---------- Session helpers (used before Firebase is connected) ---------- */
+const KEY = "somma_user";
+const local = {
+  get() { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } },
+  set(u) { try { localStorage.setItem(KEY, JSON.stringify(u)); } catch {} },
+  clear() { try { localStorage.removeItem(KEY); } catch {} }
+};
+
+export function cleanPlan(p) { return PLANS[p] ? p : "Standard"; }
+export function qs(name) { return new URLSearchParams(location.search).get(name); }
+
+/* ---------- Auth actions ---------- */
+export async function signUp({ first, last, email, password, plan }) {
+  const f = await firebase();
+  if (!f) { local.set({ first, last, email, plan }); return; }
+  const cred = await f.A.createUserWithEmailAndPassword(f.auth, email, password);
+  await f.A.updateProfile(cred.user, { displayName: `${first} ${last}`.trim() });
+  await saveProfile(cred.user, { firstName: first, lastName: last, plan });
+}
+
+export async function logIn(email, password) {
+  const f = await firebase();
+  if (!f) throw new Error("not-configured");
+  await f.A.signInWithEmailAndPassword(f.auth, email, password);
+}
+
+export async function google(plan) {
+  const f = await firebase();
+  if (!f) throw new Error("not-configured");
+  const res = await f.A.signInWithPopup(f.auth, new f.A.GoogleAuthProvider());
+  const [first, ...rest] = (res.user.displayName || "").split(" ");
+  await saveProfile(res.user, { firstName: first || "", lastName: rest.join(" "), ...(plan ? { plan } : {}) });
+}
+
+export async function resetPassword(email) {
+  const f = await firebase();
+  if (!f) throw new Error("not-configured");
+  await f.A.sendPasswordResetEmail(f.auth, email);
+}
+
+export async function logOut() {
+  const f = await firebase();
+  local.clear();
+  if (f) await f.A.signOut(f.auth);
+}
+
+async function saveProfile(user, data) {
+  const f = await firebase();
+  const ref = f.S.doc(f.db, "users", user.uid);
+  const snap = await f.S.getDoc(ref);
+  await f.S.setDoc(ref, {
+    ...data,
+    email: user.email,
+    ...(snap.exists() ? {} : { createdAt: f.S.serverTimestamp() }),
+    updatedAt: f.S.serverTimestamp()
+  }, { merge: true });
+}
+
+/* Returns {uid, first, last, email, plan} or null */
+export async function currentUser() {
+  const f = await firebase();
+  if (!f) {
+    const u = local.get();
+    return u ? { uid: null, ...u } : null;
+  }
+  const user = await new Promise(r => { const off = f.A.onAuthStateChanged(f.auth, u => { off(); r(u); }); });
+  if (!user) return null;
+  let p = {};
+  try { const s = await f.S.getDoc(f.S.doc(f.db, "users", user.uid)); if (s.exists()) p = s.data(); } catch {}
+  const [dn1, ...dn2] = (user.displayName || "").split(" ");
+  return { uid: user.uid, email: user.email, first: p.firstName || dn1 || "", last: p.lastName || dn2.join(" "), plan: p.plan || null };
+}
+
+export async function choosePlan(user, plan) {
+  const f = await firebase();
+  if (!f) { local.set({ ...local.get(), plan }); return; }
+  await f.S.setDoc(f.S.doc(f.db, "users", user.uid), { plan, checkoutStartedAt: f.S.serverTimestamp() }, { merge: true });
+}
+
+export function checkoutUrl(plan, user) {
+  const base = CONFIG.checkout[plan];
+  if (!base) return null;
+  const q = new URLSearchParams({
+    prefilled_email: user.email || "",
+    client_reference_id: user.uid || "",
+    email: user.email || "",
+    first_name: user.first || "",
+    last_name: user.last || ""
+  });
+  return base + (base.includes("?") ? "&" : "?") + q.toString();
+}
+
+/* Friendly error text */
+export function errText(e) {
+  const c = (e && (e.code || e.message)) || "";
+  if (c.includes("not-configured")) return "This sign-in option is not available yet. Please contact " + CONFIG.supportEmail + ".";
+  if (c.includes("email-already-in-use")) return "An account with this email already exists. Please log in instead.";
+  if (c.includes("invalid-email")) return "Please enter a valid email address.";
+  if (c.includes("weak-password")) return "Your password must be at least 8 characters.";
+  if (c.includes("invalid-credential") || c.includes("wrong-password") || c.includes("user-not-found")) return "Incorrect email or password.";
+  if (c.includes("popup-closed")) return "The Google window was closed before signing in.";
+  if (c.includes("too-many-requests")) return "Too many attempts. Please wait a moment and try again.";
+  if (c.includes("network")) return "Network error. Please check your connection and try again.";
+  return "Something went wrong. Please try again.";
+}
+
+export function showAlert(el, msg, type = "err") {
+  el.className = "alert show " + type;
+  el.textContent = msg;
+}
+
+export function busy(btn, on, label) {
+  if (on) { btn.dataset.label = btn.innerHTML; btn.disabled = true; btn.textContent = label || "Please wait..."; }
+  else { btn.disabled = false; if (btn.dataset.label) btn.innerHTML = btn.dataset.label; }
+}

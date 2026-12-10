@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose your plan | Somma</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<header class="apphead"><div class="in">
+  <a href="/" class="brand"><span class="mark">S</span>Somma</a>
+  <div class="user"><span id="who"></span><button id="logout" type="button">Log out</button></div>
+</div></header>
+<main class="page" id="page" style="visibility:hidden">
+  <h1 id="hello">Choose your plan</h1>
+  <p class="sub">Select a plan and continue to secure card payment. Your GoHighLevel login will be sent to your email.</p>
+  <div class="checkout">
+    <div class="opts" id="opts"></div>
+    <div>
+      <div class="summary">
+        <h3>Order summary</h3>
+        <div class="sum-row"><span>Plan</span><b id="sPlan"></b></div>
+        <div class="sum-row"><span>Billing</span><b>Monthly</b></div>
+        <div class="sum-row"><span>Account email</span><b id="sEmail" style="max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b></div>
+        <div class="sum-row sum-total"><span>Due today</span><b id="sTotal"></b></div>
+        <div id="alert" class="alert" style="margin:16px 0 0"></div>
+        <button class="btn btn-primary" id="payBtn" type="button">Continue to payment</button>
+        <div class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure card payment. Cancel anytime.</div>
+      </div>
+      <div class="access" id="access">
+        <b>Already paid?</b>
+        Your GoHighLevel login details were sent to your email after payment.
+        <br><a id="ghl" href="#">Open GoHighLevel →</a>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="module">
+import { CONFIG, PLANS, cleanPlan, qs, currentUser, choosePlan, checkoutUrl, logOut, showAlert, busy } from "/assets/app.js";
+const user = await currentUser();
+if (!user) location.replace("/signup.html" + (qs("plan") ? "?plan=" + encodeURIComponent(qs("plan")) : ""));
+else {
+  document.getElementById("page").style.visibility = "visible";
+  document.getElementById("who").textContent = user.email || "";
+  if (user.first) document.getElementById("hello").textContent = "Welcome, " + user.first + ". Choose your plan";
+  document.getElementById("sEmail").textContent = user.email || "";
+  if (CONFIG.ghlLogin) document.getElementById("ghl").href = CONFIG.ghlLogin;
+  else document.getElementById("ghl").href = "mailto:" + CONFIG.supportEmail + "?subject=" + encodeURIComponent("Login help");
+
+  let plan = cleanPlan(qs("plan") || user.plan);
+  const opts = document.getElementById("opts");
+  opts.innerHTML = Object.entries(PLANS).map(([name, p]) => `
+    <label class="opt" data-plan="${name}">
+      <input type="radio" name="plan" value="${name}">
+      <span class="radio"></span>
+      <div class="opt-body">
+        <div class="opt-top"><b>${name}${name === "Standard" ? '<span class="tag">Most popular</span>' : ""}</b><span>$${p.price} <small>/ month</small></span></div>
+        <p>${p.desc}</p>
+      </div>
+    </label>`).join("");
+  const render = () => {
+    opts.querySelectorAll(".opt").forEach(o => o.classList.toggle("sel", o.dataset.plan === plan));
+    document.getElementById("sPlan").textContent = plan;
+    document.getElementById("sTotal").textContent = "$" + PLANS[plan].price + ".00";
+  };
+  opts.addEventListener("change", e => { plan = e.target.value; render(); });
+  render();
+
+  document.getElementById("payBtn").addEventListener("click", async () => {
+    const btn = document.getElementById("payBtn"), alertEl = document.getElementById("alert");
+    busy(btn, true, "Redirecting to payment...");
+    try { await choosePlan(user, plan); } catch {}
+    const url = checkoutUrl(plan, user);
+    if (url) location.href = url;
+    else {
+      busy(btn, false);
+      showAlert(alertEl, "Online payment opens soon. To activate your " + plan + " plan now, email " + CONFIG.supportEmail + " from " + (user.email || "your email") + ".", "ok");
+    }
+  });
+  document.getElementById("logout").addEventListener("click", async () => { await logOut(); location.href = "/"; });
+}
+</script>
+</body>
+</html>

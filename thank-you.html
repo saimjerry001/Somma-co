@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank you | Somma</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<div class="ty">
+<header class="apphead"><div class="in"><a href="/" class="brand"><span class="mark">S</span>Somma</a></div></header>
+<main class="ty-box">
+  <div class="ty-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1>Thank you. Your payment was received.</h1>
+  <p>We are setting up your GoHighLevel account. Your login details will be sent to <b id="em">your email</b>.</p>
+  <div class="steps">
+    <div><b>1</b><span>Check your inbox for an email with your login details. If you don't see it, check your spam or promotions folder.</span></div>
+    <div><b>2</b><span>Log in and set a new password for your GoHighLevel account.</span></div>
+    <div><b>3</b><span>Questions? Email <a href="mailto:hello@thesommaco.com" style="color:var(--brand);font-weight:600">hello@thesommaco.com</a> and we will help you get set up.</span></div>
+  </div>
+  <div class="ty-btns">
+    <a href="/" class="btn btn-secondary">Back to home</a>
+    <a href="/account.html" class="btn btn-primary">Go to my account</a>
+  </div>
+</main>
+</div>
+<script type="module">
+import { currentUser } from "/assets/app.js";
+const u = await currentUser();
+if (u && u.email) document.getElementById("em").textContent = u.email;
+</script>
+</body>
+</html>
