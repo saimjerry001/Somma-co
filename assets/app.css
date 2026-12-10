@@ -8,8 +8,8 @@
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 svg{display:block}
-.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.02em}
-.mark{width:32px;height:32px;border-radius:8px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:17px;font-weight:700}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:22px;letter-spacing:-.04em}
+.mark{width:32px;height:32px;display:block;flex:none}
 
 /* Split auth layout */
 .auth{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
