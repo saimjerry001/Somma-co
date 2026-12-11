@@ -31,6 +31,7 @@
         <p class="pay-note">Pay by card right here. Your payment is processed securely by Paddle.</p>
         <div class="checkout-container"></div>
         <p class="pay-load" id="payLoad">Loading secure payment form...</p>
+        <div class="pay-fallback" id="payFallback" style="display:none">The card form is taking too long to load. <a href="#" id="altPay" target="_blank" rel="noopener">Pay on our backup secure checkout instead</a></div>
       </div>
     </div>
     <div>
@@ -91,17 +92,23 @@ else {
   render();
 
   /* ---- Paddle: card form inside this page ---- */
-  let paddleOpen = false, paid = false;
+  let paddleOpen = false, paid = false, loaded = false;
+  const showFallback = () => {
+    const alt = checkoutUrl(plan, user); if (!alt) return;
+    document.getElementById("altPay").href = alt;
+    document.getElementById("payFallback").style.display = "block";
+    document.getElementById("payLoad").style.display = "none";
+  };
   const payPanel = document.getElementById("payPanel");
   const onPaddle = async ev => {
     if (!ev || !ev.name) return;
-    if (ev.name === "checkout.loaded") document.getElementById("payLoad").style.display = "none";
+    if (ev.name === "checkout.loaded") { loaded = true; document.getElementById("payLoad").style.display = "none"; document.getElementById("payFallback").style.display = "none"; }
     if (ev.name === "checkout.completed" && !paid) {
       paid = true;
       try { await markPaid(user, plan, "paddle"); } catch {}
       setTimeout(() => location.href = "/thank-you.html?plan=" + encodeURIComponent(plan), 1500);
     }
-    if (ev.name === "checkout.error") showAlert(document.getElementById("alert"), "The payment could not be completed. Please check your card details or try another card.");
+    if (ev.name === "checkout.error") { showAlert(document.getElementById("alert"), "The payment could not be completed. Please check your card details or try another card."); showFallback(); }
   };
   async function openPaddle() {
     const alertEl = document.getElementById("alert");
@@ -128,9 +135,10 @@ else {
         }
       });
       paddleOpen = true;
+      setTimeout(() => { if (!loaded) showFallback(); }, 12000);
     } catch (e) {
       showAlert(alertEl, (e && e.message) || "Could not load the payment form.");
-      document.getElementById("payLoad").style.display = "none";
+      showFallback();
     }
   }
   document.getElementById("changePlan").addEventListener("click", e => {

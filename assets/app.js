@@ -17,7 +17,7 @@ export const CONFIG = {
   },
   // Paddle (card form inside our own site). When token + price IDs are set, Paddle is used instead of the links above.
   paddle: {
-    token: "",
+    token: "live_72a50e4fb74dda6df4c58f2fc97",
     prices: {
       Basic: "pri_01m9hhbfe2p8s7cvmxn6k3vdrh",
       Standard: "pri_01m9hhyhjqz347k2e4kd6z619c",

@@ -163,3 +163,5 @@ svg{display:block}
 .pay-note{font-size:14px;color:var(--muted);margin:6px 0 12px}
 .pay-load{font-size:14px;color:var(--muted);padding:24px 0;text-align:center}
 .checkout-container{min-height:0}
+.pay-fallback{font-size:14px;color:var(--ink-2);background:#FFFAEB;border:1px solid #FEDF89;border-radius:8px;padding:12px 14px;margin-top:8px}
+.pay-fallback a{color:var(--brand);font-weight:600}
