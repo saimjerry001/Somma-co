@@ -18,7 +18,11 @@ export const CONFIG = {
   // Paddle (card form inside our own site). When token + price IDs are set, Paddle is used instead of the links above.
   paddle: {
     token: "",
-    prices: { Basic: "", Standard: "", Premium: "" }
+    prices: {
+      Basic: "pri_01m9hhbfe2p8s7cvmxn6k3vdrh",
+      Standard: "pri_01m9hhyhjqz347k2e4kd6z619c",
+      Premium: "pri_01m9hj291gvgpkkkkavwrbf7af"
+    }
   },
   // GoHighLevel white-label login, e.g. https://app.thesommaco.com
   ghlLogin: "",
