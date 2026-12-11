@@ -22,10 +22,46 @@
 </div></header>
 <main class="page" id="page" style="visibility:hidden">
   <h1 id="hello">Choose your plan</h1>
-  <p class="sub">Select a plan and continue to secure card payment. Your GoHighLevel login will be sent to your email.</p>
+  <p class="sub" id="subline">Select a plan and continue to secure card payment. Your GoHighLevel login will be sent to your email.</p>
   <div class="checkout">
     <div>
       <div class="opts" id="opts"></div>
+      <div class="pay-panel" id="reqPanel" style="display:none">
+        <div class="pay-head"><b>Request your <span id="rqPlan"></span> plan</b><a href="#" id="rqBack">← Change plan</a></div>
+        <p class="pay-note">Tell us a little about your business. We'll email you the payment details and set up your GoHighLevel account. No payment is taken now.</p>
+        <div id="rqAlert" class="alert"></div>
+        <form id="reqForm" novalidate>
+          <div class="row2">
+            <div class="field"><label for="rqFirst">First name</label><input id="rqFirst" autocomplete="given-name" required></div>
+            <div class="field"><label for="rqLast">Last name</label><input id="rqLast" autocomplete="family-name" required></div>
+          </div>
+          <div class="field"><label for="rqEmail">Email</label><input id="rqEmail" type="email" readonly></div>
+          <div class="row2">
+            <div class="field"><label for="rqPhone">WhatsApp / phone <span class="opt-l">Optional</span></label><input id="rqPhone" type="tel" autocomplete="tel" placeholder="+1 555 123 4567"></div>
+            <div class="field"><label for="rqBiz">Business name <span class="opt-l">Optional</span></label><input id="rqBiz" autocomplete="organization"></div>
+          </div>
+          <div class="field"><label for="rqSite">Website or social page <span class="opt-l">Optional</span></label><input id="rqSite" placeholder="https://"></div>
+          <div class="field"><label for="rqAbout">About your business</label><textarea id="rqAbout" rows="4" required placeholder="What does your business do, and what would you like to use GoHighLevel for? For example: capturing leads, booking appointments, email and SMS follow-up."></textarea></div>
+          <div class="field"><label>How would you like to pay?</label>
+            <div class="chips" id="rqMethods">
+              <label><input type="radio" name="pm" value="Credit / debit card"><span>Credit / debit card</span></label>
+              <label><input type="radio" name="pm" value="PayPal"><span>PayPal</span></label>
+              <label><input type="radio" name="pm" value="Bank transfer"><span>Bank transfer</span></label>
+              <label><input type="radio" name="pm" value="Payoneer"><span>Payoneer</span></label>
+              <label><input type="radio" name="pm" value="Wise"><span>Wise</span></label>
+              <label><input type="radio" name="pm" value="JazzCash / Easypaisa (Pakistan)"><span>JazzCash / Easypaisa (Pakistan)</span></label>
+              <label><input type="radio" name="pm" value="Other"><span>Other</span></label>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit" id="rqSubmit">Submit request</button>
+        </form>
+      </div>
+      <div class="pay-panel req-done" id="reqDone" style="display:none">
+        <div class="key-ic ok"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>Thank you, <span id="dnName"></span>. Your request has been received.</h2>
+        <p>We will email you at <b id="dnEmail"></b> within 24 hours with the payment details for <b id="dnMethod"></b> and the next steps to set up your <b id="dnPlan"></b> GoHighLevel account.</p>
+        <p>A copy of your request has been sent to your email. Questions? Email <a href="mailto:support@thesommaco.com">support@thesommaco.com</a> or use the chat.</p>
+      </div>
       <div class="pay-panel" id="payPanel" style="display:none">
         <div class="pay-head"><b>Payment details</b><a href="#" id="changePlan">← Change plan</a></div>
         <p class="pay-note">Pay by card right here. Your payment is processed securely by Paddle.</p>
@@ -40,7 +76,7 @@
         <div class="sum-row"><span>Plan</span><b id="sPlan"></b></div>
         <div class="sum-row"><span>Billing</span><b>Monthly</b></div>
         <div class="sum-row"><span>Account email</span><b id="sEmail" style="max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></b></div>
-        <div class="sum-row sum-total"><span>Due today</span><b id="sTotal"></b></div>
+        <div class="sum-row sum-total"><span id="dueLabel">Due today</span><b id="sTotal"></b></div>
         <div id="alert" class="alert" style="margin:16px 0 0"></div>
         <button class="btn btn-primary" id="payBtn" type="button">Continue to payment</button>
         <div class="paystep" id="paystep" style="display:none">
@@ -49,7 +85,7 @@
           <p>Didn't open? <a href="#" id="psOpen" target="_blank" rel="noopener">Open the payment page</a></p>
           <button class="btn btn-primary" id="paidBtn" type="button">I've completed payment</button>
         </div>
-        <div class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure card payment processed by Paddle. Cancel anytime.</div>
+        <div class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="secureText">Secure card payment processed by Paddle. Cancel anytime.</span></div>
         <div class="cancel-box"><b>Cancel anytime</b>Your plan renews automatically every month. There is no contract: cancel any time from the link in your receipt email or by emailing us, and you won't be charged again. <a href="/refund-policy.html" style="color:var(--brand)">Refund policy</a></div>
       </div>
       <div class="access" id="access">
@@ -61,7 +97,7 @@
   </div>
 </main>
 <script type="module">
-import { CONFIG, PLANS, cleanPlan, qs, currentUser, choosePlan, checkoutUrl, markPaid, paddleReady, loadPaddle, logOut, showAlert, busy } from "/assets/app.js";
+import { CONFIG, PLANS, cleanPlan, qs, currentUser, choosePlan, checkoutUrl, markPaid, paddleReady, loadPaddle, submitRequest, logOut, showAlert, busy } from "/assets/app.js";
 const user = await currentUser();
 if (!user) location.replace("/signup.html" + (qs("plan") ? "?plan=" + encodeURIComponent(qs("plan")) : ""));
 else {
@@ -147,8 +183,47 @@ else {
     const b = document.getElementById("payBtn"); b.style.display = ""; b.textContent = "Continue to payment";
   });
 
+  /* ---- Request mode: form instead of payment ---- */
+  const reqMode = CONFIG.paymentMode === "request";
+  const $ = id => document.getElementById(id);
+  if (reqMode) {
+    $("payBtn").textContent = "Request this plan";
+    $("subline").textContent = "Choose a plan and send us a short request. We'll email you the payment details and your GoHighLevel login.";
+    $("dueLabel").textContent = "Price";
+    $("secureText").textContent = "No payment now. We email you the payment details.";
+    $("rqFirst").value = user.first || ""; $("rqLast").value = user.last || ""; $("rqEmail").value = user.email || "";
+  }
+  function openRequest() {
+    opts.style.display = "none"; $("reqPanel").style.display = "block"; $("payBtn").style.display = "none";
+    $("rqPlan").textContent = plan;
+    $("reqPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+    choosePlan(user, plan).catch(() => {});
+  }
+  $("rqBack").addEventListener("click", e => {
+    e.preventDefault();
+    opts.style.display = "grid"; $("reqPanel").style.display = "none"; $("payBtn").style.display = "";
+  });
+  $("reqForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const d = {
+      first: $("rqFirst").value.trim(), last: $("rqLast").value.trim(), email: user.email || "",
+      phone: $("rqPhone").value.trim(), business: $("rqBiz").value.trim(), website: $("rqSite").value.trim(),
+      about: $("rqAbout").value.trim(), method: (document.querySelector('input[name="pm"]:checked') || {}).value || ""
+    };
+    if (!d.first || !d.last) return showAlert($("rqAlert"), "Please enter your first and last name.");
+    if (d.about.length < 10) return showAlert($("rqAlert"), "Please tell us a little about your business.");
+    if (!d.method) return showAlert($("rqAlert"), "Please choose how you would like to pay.");
+    const b = $("rqSubmit"); busy(b, true, "Sending...");
+    try { await submitRequest(user, plan, d); }
+    catch (err) { console.warn(err); }   // the email to us is already sent even if saving fails
+    $("reqPanel").style.display = "none"; $("reqDone").style.display = "block";
+    $("dnName").textContent = d.first; $("dnEmail").textContent = user.email || ""; $("dnMethod").textContent = d.method; $("dnPlan").textContent = plan;
+    $("reqDone").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
   document.getElementById("payBtn").addEventListener("click", async () => {
     const btn = document.getElementById("payBtn"), alertEl = document.getElementById("alert");
+    if (reqMode) return openRequest();
     if (paddleReady()) return openPaddle();
     const url = checkoutUrl(plan, user);
     if (!url) {

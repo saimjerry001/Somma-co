@@ -15,6 +15,8 @@ export const CONFIG = {
     Standard: "https://nasirhaider.gumroad.com/l/ukvak",
     Premium: "https://nasirhaider.gumroad.com/l/zwambd"
   },
+  // "request": customer sends a request form, we email payment details. "checkout": Paddle/Gumroad card payment.
+  paymentMode: "request",
   // Paddle (card form inside our own site). When token + price IDs are set, Paddle is used instead of the links above.
   paddle: {
     token: "live_72a50e4fb74dda6df4c58f2fc97",
@@ -190,6 +192,26 @@ export async function markPaid(user, plan, via) {
   const f = await store();
   try { await f.S.setDoc(f.S.doc(f.db, "users", user.uid), { plan, paidClaimedAt: f.S.serverTimestamp() }, { merge: true }); }
   catch (e) { console.warn("Not saved:", e && (e.code || e.message)); }
+}
+
+/* Plan request (no payment on the site): saves to the customer record and emails us + the customer */
+export async function submitRequest(user, plan, d) {
+  const price = "$" + (PLANS[plan] ? PLANS[plan].price : "") + "/month";
+  const name = (d.first + " " + d.last).trim();
+  notifyAdmin("NEW REQUEST: " + plan + " plan, " + name, {
+    name, email: user.email || d.email, plan, price,
+    "payment method": d.method, "whatsapp / phone": d.phone || "-", business: d.business || "-",
+    "website / page": d.website || "-", "about the business": d.about,
+    _replyto: user.email || d.email,
+    _autoresponse: "Hi " + d.first + ", thank you for choosing Somma. We have received your request for the " + plan + " plan (" + price + "). We will email you within 24 hours with the payment details for " + d.method + " and the next steps to set up your GoHighLevel account. If you have any questions, just reply to this email. - Somma Support (support@thesommaco.com)"
+  });
+  if (!hasFirebase()) return;
+  const f = await store();
+  await f.S.setDoc(f.S.doc(f.db, "users", user.uid), {
+    firstName: d.first, lastName: d.last, plan,
+    request: { plan, method: d.method, phone: d.phone || "", business: d.business || "", website: d.website || "", about: d.about },
+    requestedAt: f.S.serverTimestamp(), requestCount: f.S.increment(1), updatedAt: f.S.serverTimestamp()
+  }, { merge: true });
 }
 
 /* Paddle inline checkout */

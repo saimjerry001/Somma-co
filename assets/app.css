@@ -165,3 +165,16 @@ svg{display:block}
 .checkout-container{min-height:0}
 .pay-fallback{font-size:14px;color:var(--ink-2);background:#FFFAEB;border:1px solid #FEDF89;border-radius:8px;padding:12px 14px;margin-top:8px}
 .pay-fallback a{color:var(--brand);font-weight:600}
+.field textarea{width:100%;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--border);border-radius:8px;box-shadow:0 1px 2px rgba(16,24,40,.05);outline:none;resize:vertical;min-height:110px}
+.field textarea:focus{border-color:#84ADFF;box-shadow:0 0 0 4px #D1E0FF}
+.field input[readonly]{background:#F9FAFB;color:var(--muted)}
+.opt-l{font-weight:400;color:var(--soft-text);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer;margin:0}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:8px 14px;border:1px solid var(--border);border-radius:999px;font-size:14px;font-weight:500;color:var(--ink-2);background:#fff;transition:all .15s}
+.chips input:checked+span{border-color:var(--brand);background:#EFF4FF;color:var(--brand)}
+.chips input:focus-visible+span{outline:2px solid #84ADFF}
+.req-done h2{font-size:20px;line-height:1.35;margin:0 0 10px}
+.req-done p{font-size:15px;color:var(--ink-2);line-height:1.6;margin:0 0 10px}
+.req-done a{color:var(--brand);font-weight:600}
