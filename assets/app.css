@@ -156,3 +156,10 @@ svg{display:block}
 .paystep p{margin:0 0 8px;line-height:1.55}
 .paystep a{color:var(--brand);font-weight:600}
 .paystep .btn{margin-top:6px}
+.pay-panel{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}
+.pay-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pay-head b{font-size:17px}
+.pay-head a{color:var(--brand);font-weight:600;font-size:14px}
+.pay-note{font-size:14px;color:var(--muted);margin:6px 0 12px}
+.pay-load{font-size:14px;color:var(--muted);padding:24px 0;text-align:center}
+.checkout-container{min-height:0}

@@ -15,6 +15,11 @@ export const CONFIG = {
     Standard: "https://nasirhaider.gumroad.com/l/ukvak",
     Premium: "https://nasirhaider.gumroad.com/l/zwambd"
   },
+  // Paddle (card form inside our own site). When token + price IDs are set, Paddle is used instead of the links above.
+  paddle: {
+    token: "",
+    prices: { Basic: "", Standard: "", Premium: "" }
+  },
   // GoHighLevel white-label login, e.g. https://app.thesommaco.com
   ghlLogin: "",
   supportEmail: "support@thesommaco.com",
@@ -168,12 +173,37 @@ export async function choosePlan(user, plan) {
 }
 
 /* Customer clicked "I've completed payment" (Payoneer does not send them back automatically) */
-export async function markPaid(user, plan) {
+export async function markPaid(user, plan, via) {
+  if (via === "paddle") {
+    notifyAdmin("NEW PAYMENT: " + plan + " plan", { name: ((user.first || "") + " " + (user.last || "")).trim(), email: user.email || "", plan, price: "$" + (PLANS[plan] ? PLANS[plan].price : "") + "/month", note: "Paid by card on thesommaco.com (Paddle). Send their GoHighLevel login to this email." });
+    if (!hasFirebase()) return;
+    const f = await store();
+    try { await f.S.setDoc(f.S.doc(f.db, "users", user.uid), { plan, paidClaimedAt: f.S.serverTimestamp(), paidVia: "paddle" }, { merge: true }); } catch {}
+    return;
+  }
   notifyAdmin("PAID? " + plan + " plan: check Gumroad Sales", { name: ((user.first || "") + " " + (user.last || "")).trim(), email: user.email || "", plan, price: "$" + (PLANS[plan] ? PLANS[plan].price : "") + "/month", note: "Customer says they paid. Check Gumroad > Sales for this email, then send their GoHighLevel login to this email." });
   if (!hasFirebase()) return;
   const f = await store();
   try { await f.S.setDoc(f.S.doc(f.db, "users", user.uid), { plan, paidClaimedAt: f.S.serverTimestamp() }, { merge: true }); }
   catch (e) { console.warn("Not saved:", e && (e.code || e.message)); }
+}
+
+/* Paddle inline checkout */
+export const paddleReady = () => !!(CONFIG.paddle && CONFIG.paddle.token && Object.values(CONFIG.paddle.prices).every(Boolean));
+let paddleLoading = null;
+export function loadPaddle(onEvent) {
+  if (paddleLoading) return paddleLoading;
+  paddleLoading = new Promise((resolve, reject) => {
+    const sc = document.createElement("script");
+    sc.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+    sc.onload = () => {
+      try { window.Paddle.Initialize({ token: CONFIG.paddle.token, eventCallback: ev => onEvent && onEvent(ev) }); resolve(window.Paddle); }
+      catch (e) { reject(e); }
+    };
+    sc.onerror = () => reject(new Error("Could not load the payment form. Please check your connection and try again."));
+    document.head.appendChild(sc);
+  });
+  return paddleLoading;
 }
 
 export function checkoutUrl(plan, user) {

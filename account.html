@@ -24,7 +24,15 @@
   <h1 id="hello">Choose your plan</h1>
   <p class="sub">Select a plan and continue to secure card payment. Your GoHighLevel login will be sent to your email.</p>
   <div class="checkout">
-    <div class="opts" id="opts"></div>
+    <div>
+      <div class="opts" id="opts"></div>
+      <div class="pay-panel" id="payPanel" style="display:none">
+        <div class="pay-head"><b>Payment details</b><a href="#" id="changePlan">← Change plan</a></div>
+        <p class="pay-note">Pay by card right here. Your payment is processed securely by Paddle.</p>
+        <div class="checkout-container"></div>
+        <p class="pay-load" id="payLoad">Loading secure payment form...</p>
+      </div>
+    </div>
     <div>
       <div class="summary">
         <h3>Order summary</h3>
@@ -52,7 +60,7 @@
   </div>
 </main>
 <script type="module">
-import { CONFIG, PLANS, cleanPlan, qs, currentUser, choosePlan, checkoutUrl, markPaid, logOut, showAlert, busy } from "/assets/app.js";
+import { CONFIG, PLANS, cleanPlan, qs, currentUser, choosePlan, checkoutUrl, markPaid, paddleReady, loadPaddle, logOut, showAlert, busy } from "/assets/app.js";
 const user = await currentUser();
 if (!user) location.replace("/signup.html" + (qs("plan") ? "?plan=" + encodeURIComponent(qs("plan")) : ""));
 else {
@@ -82,8 +90,58 @@ else {
   opts.addEventListener("change", e => { plan = e.target.value; render(); });
   render();
 
+  /* ---- Paddle: card form inside this page ---- */
+  let paddleOpen = false, paid = false;
+  const payPanel = document.getElementById("payPanel");
+  const onPaddle = async ev => {
+    if (!ev || !ev.name) return;
+    if (ev.name === "checkout.loaded") document.getElementById("payLoad").style.display = "none";
+    if (ev.name === "checkout.completed" && !paid) {
+      paid = true;
+      try { await markPaid(user, plan, "paddle"); } catch {}
+      setTimeout(() => location.href = "/thank-you.html?plan=" + encodeURIComponent(plan), 1500);
+    }
+    if (ev.name === "checkout.error") showAlert(document.getElementById("alert"), "The payment could not be completed. Please check your card details or try another card.");
+  };
+  async function openPaddle() {
+    const alertEl = document.getElementById("alert");
+    opts.style.display = "none"; payPanel.style.display = "block";
+    document.getElementById("payBtn").style.display = "none";
+    payPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    choosePlan(user, plan).catch(() => {});
+    try {
+      const P = await loadPaddle(onPaddle);
+      const items = [{ priceId: CONFIG.paddle.prices[plan], quantity: 1 }];
+      if (paddleOpen) return P.Checkout.updateItems(items);
+      P.Checkout.open({
+        items,
+        customer: user.email ? { email: user.email } : undefined,
+        customData: { uid: user.uid || "", plan },
+        settings: {
+          displayMode: "inline",
+          frameTarget: "checkout-container",
+          frameInitialHeight: 450,
+          frameStyle: "width:100%; min-width:312px; background-color:transparent; border:none;",
+          theme: "light",
+          locale: "en",
+          allowLogout: false
+        }
+      });
+      paddleOpen = true;
+    } catch (e) {
+      showAlert(alertEl, (e && e.message) || "Could not load the payment form.");
+      document.getElementById("payLoad").style.display = "none";
+    }
+  }
+  document.getElementById("changePlan").addEventListener("click", e => {
+    e.preventDefault();
+    opts.style.display = "grid"; payPanel.style.display = "none";
+    const b = document.getElementById("payBtn"); b.style.display = ""; b.textContent = "Continue to payment";
+  });
+
   document.getElementById("payBtn").addEventListener("click", async () => {
     const btn = document.getElementById("payBtn"), alertEl = document.getElementById("alert");
+    if (paddleReady()) return openPaddle();
     const url = checkoutUrl(plan, user);
     if (!url) {
       choosePlan(user, plan).catch(() => {});
