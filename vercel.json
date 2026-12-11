@@ -2,7 +2,7 @@
   "headers": [
     { "source": "/assets/inter.woff2", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
     { "source": "/assets/logo-mark.svg", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
-    { "source": "/assets/app.(js|css)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400" }] },
+    { "source": "/assets/(app|site).(js|css)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400" }] },
     { "source": "/assets/chat.js", "headers": [{ "key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400" }] },
     { "source": "/(favicon.ico|favicon.svg|apple-touch-icon.png|icon-192.png|icon-512.png)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
   ]
