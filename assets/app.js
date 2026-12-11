@@ -31,7 +31,7 @@ export const CONFIG = {
   supportEmail: "support@thesommaco.com",
   // Live chat: who can open /admin.html, and where new-chat alerts are emailed
   adminEmails: ["support@thesommaco.com"],
-  notifyEmail: "support@thesommaco.com"
+  notifyEmail: "0f38f50d4fc3f7b3119cd47732bc949f"   // FormSubmit alias for support@thesommaco.com
 };
 /* ============================================================== */
 
