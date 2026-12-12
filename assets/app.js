@@ -31,7 +31,7 @@ export const CONFIG = {
   supportEmail: "support@thesommaco.com",
   // Live chat: who can open /admin.html, and where new-chat alerts are emailed
   adminEmails: ["support@thesommaco.com"],
-  web3formsKey: "",   // Web3Forms access key for support@thesommaco.com (preferred)
+  web3formsKey: "4bfeeca3-18ec-4345-bbcf-ca1dd08e0943",   // Web3Forms access key for support@thesommaco.com (preferred)
   notifyEmail: "0f38f50d4fc3f7b3119cd47732bc949f"   // FormSubmit alias for support@thesommaco.com
 };
 /* ============================================================== */
