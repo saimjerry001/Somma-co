@@ -31,6 +31,7 @@ export const CONFIG = {
   supportEmail: "support@thesommaco.com",
   // Live chat: who can open /admin.html, and where new-chat alerts are emailed
   adminEmails: ["support@thesommaco.com"],
+  web3formsKey: "",   // Web3Forms access key for support@thesommaco.com (preferred)
   notifyEmail: "0f38f50d4fc3f7b3119cd47732bc949f"   // FormSubmit alias for support@thesommaco.com
 };
 /* ============================================================== */
@@ -131,15 +132,30 @@ async function saveProfile(user, data) {
 }
 
 /* Email the admin about new sign-ups and checkout attempts (via FormSubmit) */
-export function notifyAdmin(subject, fields) {
-  if (!CONFIG.notifyEmail) return;
+/* Email alert to our support inbox. Uses Web3Forms when a key is set, otherwise FormSubmit. */
+export function sendMail(subject, fields) {
   try {
-    fetch("https://formsubmit.co/ajax/" + encodeURIComponent(CONFIG.notifyEmail), {
+    if (CONFIG.web3formsKey) {
+      const clean = {};
+      for (const [k, v] of Object.entries(fields || {})) if (!k.startsWith("_")) clean[k] = v;
+      return fetch("https://api.web3forms.com/submit", {
+        method: "POST", keepalive: true,
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: CONFIG.web3formsKey, subject: subject + " — Somma", from_name: "Somma website",
+          ...(fields && (fields._replyto || fields.email) ? { replyto: fields._replyto || fields.email } : {}), ...clean })
+      }).catch(() => {});
+    }
+    if (!CONFIG.notifyEmail) return;
+    return fetch("https://formsubmit.co/ajax/" + encodeURIComponent(CONFIG.notifyEmail), {
       method: "POST", keepalive: true,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ _subject: subject + " — Somma", _template: "table", _captcha: "false", ...fields, admin: location.origin + "/admin.html" })
+      body: JSON.stringify({ _subject: subject + " — Somma", _template: "table", _captcha: "false", ...fields })
     }).catch(() => {});
   } catch {}
+}
+
+export function notifyAdmin(subject, fields) {
+  return sendMail(subject, { ...fields, admin: location.origin + "/admin.html" });
 }
 
 async function writeProfile(user, data) {

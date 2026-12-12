@@ -1,7 +1,7 @@
 /* Somma live chat widget.
    The bubble is tiny and loads instantly; Firebase is loaded only when a visitor opens the chat
    (or, for returning visitors with an open conversation, a few seconds after the page loads). */
-import { CONFIG, firebase, store, hasFirebase } from "/assets/app.js";
+import { CONFIG, firebase, store, hasFirebase, sendMail } from "/assets/app.js";
 
 const KEY = "somma_chat";
 const css = `
@@ -142,17 +142,9 @@ async function writeMessage(text, isFirst, name, email) {
 }
 
 function notify(name, email, text, isFirst, prev) {
-  if (!CONFIG.notifyEmail) return;
   if (!isFirst && prev === "visitor") return;               // one email per visitor turn, not per line
-  fetch("https://formsubmit.co/ajax/" + encodeURIComponent(CONFIG.notifyEmail), {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({
-      _subject: (isFirst ? "New chat" : "New chat message") + " from " + (name || "a visitor") + " — Somma",
-      name: name || "", email: email || "", message: text,
-      reply_in_inbox: location.origin + "/admin.html", _template: "table", _captcha: "false"
-    })
-  }).catch(() => {});
+  sendMail((isFirst ? "New chat" : "New chat message") + " from " + (name || "a visitor"),
+    { name: name || "", email: email || "", message: text, reply_in_inbox: location.origin + "/admin.html" });
 }
 
 async function startChat(e) {
